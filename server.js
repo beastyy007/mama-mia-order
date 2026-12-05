@@ -95,7 +95,8 @@ app.post('/order', async (req, res) => {
     id: 'ORD-' + Date.now().toString().slice(-6),
     table, customerName: customerName || 'Guest', customerPhone: customerPhone || '',
     notes: notes || '', items, total, status: 'Pending',
-    timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+    // Always use the server clock and an unambiguous UTC value for reports.
+    timestamp: new Date().toISOString()
   };
   orders.unshift(newOrder);
   await saveOrders(orders);
@@ -128,7 +129,8 @@ app.post('/api/calls', async (req, res) => {
   const newCall = {
     id: 'CALL-' + Date.now().toString().slice(-6),
     table, reason: reason || 'Assistance requested',
-    timestamp: new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' })
+    // Store an unambiguous instant; format it for display only in the UI.
+    timestamp: new Date().toISOString()
   };
   calls.unshift(newCall);
   await saveCalls(calls);
@@ -144,12 +146,26 @@ app.delete('/api/calls/:id', async (req, res) => {
 
 // MONTHLY REPORT
 function orderDate(order) {
-  if (!order.timestamp) return null;
-  const d = new Date(order.timestamp);
-  if (!isNaN(d.getTime())) return { day: d.getDate(), month: d.getMonth() + 1, year: d.getFullYear() };
-  const m = String(order.timestamp).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-  if (!m) return null;
-  return { day: Number(m[1]), month: Number(m[2]), year: Number(m[3]) };
+  const value = String(order.timestamp || '').trim();
+  if (!value) return null;
+
+  // ISO timestamps represent an instant. Convert to the restaurant's timezone
+  // before extracting the calendar date used by monthly reports.
+  const iso = new Date(value);
+  if (!Number.isNaN(iso.getTime()) && /^\d{4}-\d{2}-\d{2}T/.test(value)) {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(iso).reduce((out, part) => {
+      if (part.type !== 'literal') out[part.type] = part.value;
+      return out;
+    }, {});
+    return { day: Number(parts.day), month: Number(parts.month), year: Number(parts.year) };
+  }
+
+  // Legacy records were saved as d/m/yyyy, h:mm:ss am/pm in India time.
+  const legacy = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (legacy) return { day: Number(legacy[1]), month: Number(legacy[2]), year: Number(legacy[3]) };
+  return null;
 }
 app.get('/api/reports/monthly', async (req, res) => {
   const matched = /^(\d{4})-(\d{2})$/.exec(req.query.month || '');
