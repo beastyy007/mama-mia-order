@@ -119,7 +119,7 @@
             listContainer.innerHTML = activeCalls.map(c => `
                 <div class="bg-stone-900 border border-amber-500/80 rounded-xl px-3 py-2 flex items-center gap-3 shadow">
                     <div>
-                        <p class="text-xs font-bold text-amber-400">${String(c.table).toLowerCase().includes('pickup') ? c.table : 'Table #' + c.table} <span class="text-[10px] text-stone-400">(${c.timestamp})</span></p>
+                        <p class="text-xs font-bold text-amber-400">${String(c.table).toLowerCase().includes('pickup') ? c.table : 'Table #' + c.table} <span class="text-[10px] text-stone-400">(${formatTimestamp(c.timestamp)})</span></p>
                         <p class="text-xs text-stone-200"><i class="fa-solid fa-circle-exclamation text-amber-500 mr-1"></i>${safe(c.reason)}</p>
                     </div>
                     <button onclick="resolveCall('${safe(c.id)}')" class="bg-amber-600 hover:bg-amber-500 text-stone-950 px-2.5 py-1 rounded-lg text-xs font-bold transition">Resolve</button>
@@ -142,6 +142,11 @@
             badge.className = `rounded-full px-3 py-2 text-xs ${ok ? 'bg-stone-800 text-stone-400' : 'bg-red-500/20 text-red-300'}`;
         }
         function statusName(status) { return status === 'Preparing (Partial)' ? 'Preparing' : (status || 'Pending'); }
+        function formatTimestamp(value) {
+            const date = new Date(value);
+            if (!Number.isNaN(date.getTime())) return date.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'short', timeStyle: 'short' });
+            return String(value || '');
+        }
         function age(order) {
             const nativeDate = new Date(order.timestamp);
             if (!Number.isNaN(nativeDate.getTime())) return Math.max(0, Math.floor((Date.now() - nativeDate.getTime()) / 60000));
