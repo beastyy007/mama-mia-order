@@ -2,24 +2,225 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Mama Mia Admin Menu</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Mama Mia | Menu Admin Panel</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --menu-cream: #f8f0e3;
+      --menu-beige: #efe1cc;
+      --menu-sand: #e3ceb2;
+      --menu-terracotta: #c85a28;
+      --menu-orange: #df6d27;
+      --menu-burnt: #9c3d16;
+      --menu-gold: #d69a3f;
+      --menu-espresso: #23140e;
+      --menu-ink: #2b1d16;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--menu-ink);
+      background-color: var(--menu-cream);
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(223, 109, 39, 0.14), transparent 36rem),
+        radial-gradient(circle at 100% 18%, rgba(214, 154, 63, 0.16), transparent 32rem),
+        radial-gradient(circle at 50% 100%, rgba(200, 90, 40, 0.11), transparent 38rem),
+        linear-gradient(180deg, #fdf9f2 0%, #f6ebda 52%, #ecddc6 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.24;
+      background-image:
+        radial-gradient(rgba(156, 61, 22, 0.26) 0.65px, transparent 0.65px),
+        radial-gradient(rgba(214, 154, 63, 0.24) 0.65px, #fdf8f0 0.65px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 88%);
+      z-index: -1;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Custom Royal Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f3e6d3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #df6d27, #9c3d16);
+      border-radius: 999px;
+    }
+
+    /* Royal Top Header */
+    .royal-header {
+      background: linear-gradient(125deg, #1f110b 0%, #3a1f13 48%, #682e16 84%, #883d1b 100%);
+      border-bottom: 1.5px solid rgba(235, 169, 84, 0.45);
+      box-shadow: 0 10px 30px rgba(38, 18, 9, 0.28), inset 0 -1px 0 rgba(255, 214, 153, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .brand-crest {
+      background: linear-gradient(135deg, #f08838 0%, #c85a28 55%, #8b3311 100%);
+      border: 1.5px solid #f7ca7e;
+      box-shadow: 0 6px 18px rgba(200, 90, 40, 0.45), inset 0 1px 2px rgba(255, 245, 224, 0.55);
+    }
+
+    /* Royal Cards & Inputs */
+    .royal-card {
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.96) 0%, rgba(246, 234, 216, 0.9) 100%);
+      border: 1.5px solid rgba(214, 154, 63, 0.42);
+      border-radius: 24px;
+      box-shadow: 0 14px 34px rgba(72, 37, 15, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .royal-item-card {
+      background: linear-gradient(155deg, rgba(255, 254, 251, 0.98), rgba(249, 239, 224, 0.92));
+      border: 1px solid rgba(218, 179, 130, 0.5);
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(68, 34, 14, 0.045);
+      transition: all 0.22s ease;
+    }
+
+    .royal-item-card:hover {
+      border-color: rgba(223, 109, 39, 0.55);
+      box-shadow: 0 10px 24px rgba(156, 61, 22, 0.1);
+    }
+
+    .royal-item-card.item-disabled {
+      background: linear-gradient(155deg, rgba(254, 242, 242, 0.96), rgba(254, 226, 226, 0.85));
+      border-color: rgba(220, 38, 38, 0.35);
+    }
+
+    .royal-input {
+      background: #fffdf9;
+      border: 1px solid #dcc3a5;
+      border-radius: 12px;
+      color: var(--menu-espresso);
+      transition: all 0.2s ease;
+    }
+
+    .royal-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--menu-orange);
+      box-shadow: 0 0 0 3px rgba(223, 109, 39, 0.16);
+    }
+
+    .royal-btn-primary {
+      background: linear-gradient(135deg, #df6d27 0%, #9c3d16 100%);
+      color: #fffaf3;
+      border: 1px solid rgba(255, 214, 158, 0.45);
+      box-shadow: 0 8px 20px rgba(156, 61, 22, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .royal-btn-primary:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .royal-btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .royal-btn-emerald {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      border: 1px solid rgba(187, 247, 208, 0.45);
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .royal-btn-emerald:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+  </style>
 </head>
-<body class="bg-stone-100 text-stone-900 min-h-screen">
-<main class="max-w-5xl mx-auto p-4 md:p-8">
-<header class="flex flex-wrap justify-between items-center gap-3 mb-6">
-  <div>
-    <h1 class="text-3xl font-bold">Menu Admin Panel</h1>
-    <p class="text-sm text-stone-500">Add, remove, edit, or turn menu items on/off.</p>
-  </div>
-  <div class="flex gap-2">
-    <a href="/kds.html" class="bg-stone-800 text-white px-4 py-2 rounded-lg text-sm font-bold">Back to KDS</a>
-    <a href="/" target="_blank" class="bg-stone-900 text-white px-4 py-2 rounded-lg text-sm">Customer Menu</a>
+<body class="text-stone-900 min-h-screen flex flex-col selection:bg-amber-200">
+
+<!-- Sticky Fine-Dining Header -->
+<header class="royal-header text-[#fffaf3] sticky top-0 z-40">
+  <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap justify-between items-center gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="brand-crest w-11 h-11 rounded-full flex items-center justify-center font-serif text-lg font-bold text-white shrink-0">MM</div>
+      <div class="min-w-0">
+        <h1 class="text-xl md:text-2xl font-bold tracking-wide text-[#fff8ee] truncate">Menu Admin Panel</h1>
+        <p class="text-xs text-[#e6c69e] truncate">Mama Mia • Add, remove, edit, or turn menu items on/off</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <a href="/kds.html" class="bg-white/10 hover:bg-white/20 border border-[#f6c170]/50 text-[#ffebd0] px-3.5 py-2 rounded-full text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+        <i class="fa-solid fa-display text-amber-300"></i>
+        <span>Back to KDS</span>
+      </a>
+      <a href="/" target="_blank" class="royal-btn-primary px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
+        <i class="fa-solid fa-utensils"></i>
+        <span>Customer Menu</span>
+      </a>
+    </div>
   </div>
 </header>
-<section id="login" class="bg-white rounded-xl p-6 shadow max-w-md"><h2 class="text-xl font-bold mb-3">Admin Access</h2><input id="password" type="password" placeholder="Admin password" class="w-full border rounded-lg p-3 mb-3"><button onclick="login()" class="w-full bg-amber-600 text-white font-bold rounded-lg p-3">Login</button></section>
-<section id="panel" class="hidden"><div class="flex justify-between items-center mb-4"><h2 class="text-xl font-bold">Current Menu</h2><button onclick="addItem()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg font-bold">+ Add Item</button></div><div id="menu" class="space-y-6"></div></section></main>
+
+<main class="flex-1 max-w-5xl w-full mx-auto p-4 md:p-8 pb-16">
+
+  <!-- Login Card -->
+  <section id="login" class="royal-card p-6 sm:p-8 max-w-md mx-auto mt-6 sm:mt-10 text-center">
+    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#ffebd0] to-[#f9cf93] border border-[#c85a28]/30 text-[#9c3d16] flex items-center justify-center mx-auto mb-4 text-xl shadow-inner">
+      <i class="fa-solid fa-key"></i>
+    </div>
+    <h2 class="text-2xl font-bold font-serif text-[#23140e] mb-1">Admin Access</h2>
+    <p class="text-xs text-[#7d5c46] mb-5">Enter administrator password to manage restaurant menu</p>
+    <input id="password" type="password" placeholder="Admin password" onkeydown="if(event.key==='Enter')login()" class="royal-input w-full p-3.5 mb-4 text-sm font-medium">
+    <button onclick="login()" class="royal-btn-primary w-full font-bold rounded-xl p-3.5 text-sm tracking-wide flex items-center justify-center gap-2">
+      <i class="fa-solid fa-unlock-keyhole"></i>
+      <span>Login to Menu Manager</span>
+    </button>
+  </section>
+
+  <!-- Menu Management Panel -->
+  <section id="panel" class="hidden">
+    <div class="royal-card p-4 sm:p-5 mb-6 flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold font-serif text-[#9c3d16] flex items-center gap-2">
+          <span class="text-[#d69a3f]">✦</span> Current Menu
+        </h2>
+        <p class="text-xs text-[#7d5c46] mt-0.5">Changes auto-save immediately to the live customer menu</p>
+      </div>
+      <button onclick="addItem()" class="royal-btn-emerald px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+        <i class="fa-solid fa-plus"></i>
+        <span>Add Item</span>
+      </button>
+    </div>
+
+    <div id="menu" class="space-y-6"></div>
+  </section>
+
+</main>
+
+<footer class="bg-[#1f110b] text-[#d7bfa2] py-5 px-4 text-center text-xs border-t border-[#d69a3f]/40">
+  <p class="font-serif text-[#ffdfad] text-sm">Mama Mia • Kitchen &amp; Menu Management</p>
+</footer>
+
 <script>
 let menu=[]; const ADMIN_PASSWORD='madhuu';
 function login(){if(document.getElementById('password').value!==ADMIN_PASSWORD)return alert('Wrong password');document.getElementById('login').classList.add('hidden');document.getElementById('panel').classList.remove('hidden');load();}
@@ -43,33 +244,65 @@ function uploadImage(ci, ii, input) {
 
 function render(){
   document.getElementById('menu').innerHTML = menu.map((cat, ci) => `
-    <section class="bg-white rounded-xl shadow p-4">
-      <div class="flex gap-2 mb-3">
-        <input value="${esc(cat.category)}" onchange="menu[${ci}].category=this.value;save()" class="font-bold text-lg border-b flex-1">
-        <button onclick="removeCategory(${ci})" class="text-red-600 text-sm">Remove category</button>
+    <section class="royal-card p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-[#dec8ad]">
+        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <span class="text-[#df6d27] text-sm">✦</span>
+          <input value="${esc(cat.category)}" onchange="menu[${ci}].category=this.value;save()" class="font-serif font-bold text-lg sm:text-xl text-[#9c3d16] bg-transparent border-b-2 border-transparent focus:border-[#df6d27] focus:outline-none flex-1 py-0.5 transition">
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#efe1cc] text-[#7d4a26]">${cat.items.length} Items</span>
+          <button onclick="removeCategory(${ci})" class="text-xs font-semibold text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i class="fa-solid fa-trash-can"></i>
+            <span>Remove category</span>
+          </button>
+        </div>
       </div>
-      <div class="space-y-3">
+
+      <div class="space-y-3.5">
         ${cat.items.map((item, ii) => `
-          <div class="border rounded-lg p-3 grid md:grid-cols-[1fr_100px_1fr_auto] gap-2 items-center ${item.available === false ? 'bg-red-50' : ''}">
-            <input value="${esc(item.name)}" onchange="menu[${ci}].items[${ii}].name=this.value;save()" class="border rounded p-2" placeholder="Item Name">
-            <input type="number" value="${item.price}" onchange="menu[${ci}].items[${ii}].price=Number(this.value);save()" class="border rounded p-2" placeholder="Price">
-            <input value="${esc(item.description || '')}" placeholder="Description" onchange="menu[${ci}].items[${ii}].description=this.value;save()" class="border rounded p-2">
-            <div class="md:col-span-2 flex flex-col gap-1">
-              <label class="text-[10px] uppercase font-bold text-stone-500">Product Image (Upload File or URL)</label>
-              <div class="flex gap-2 items-center">
-                <input type="file" accept="image/*" onchange="uploadImage(${ci},${ii},this)" class="border rounded p-1 text-xs bg-stone-50 flex-1">
-                <input value="${esc(item.image || '')}" placeholder="Image URL (https://...)" onchange="menu[${ci}].items[${ii}].image=this.value.trim();save()" class="border rounded p-1.5 text-xs flex-1">
+          <div class="royal-item-card p-3.5 sm:p-4 grid grid-cols-1 md:grid-cols-[1.2fr_110px_1.5fr_auto] gap-3 items-center ${item.available === false ? 'item-disabled' : ''}">
+            <div>
+              <label class="block text-[10px] uppercase font-bold text-[#8c7362] mb-1">Dish Name</label>
+              <input value="${esc(item.name)}" onchange="menu[${ci}].items[${ii}].name=this.value;save()" class="royal-input w-full p-2.5 text-sm font-bold" placeholder="Item Name">
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase font-bold text-[#8c7362] mb-1">Price (₹)</label>
+              <input type="number" value="${item.price}" onchange="menu[${ci}].items[${ii}].price=Number(this.value);save()" class="royal-input w-full p-2.5 text-sm font-bold text-[#c85a28]" placeholder="Price">
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase font-bold text-[#8c7362] mb-1">Description</label>
+              <input value="${esc(item.description || '')}" placeholder="Description" onchange="menu[${ci}].items[${ii}].description=this.value;save()" class="royal-input w-full p-2.5 text-sm">
+            </div>
+            <div class="flex items-center justify-end gap-2 md:pt-4">
+              <button onclick="toggle(${ci},${ii})" class="px-3 py-2 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5 ${item.available === false ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300'}">
+                <i class="fa-solid ${item.available === false ? 'fa-eye' : 'fa-eye-slash'}"></i>
+                <span>${item.available === false ? 'Turn ON' : 'Turn OFF'}</span>
+              </button>
+              <button onclick="removeItem(${ci},${ii})" title="Delete Item" class="w-9 h-9 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 flex items-center justify-center transition font-bold">✕</button>
+            </div>
+
+            <div class="md:col-span-3 flex flex-col gap-1.5 pt-1 border-t border-[#efe1cc]">
+              <label class="text-[10px] uppercase font-bold text-[#7d5c46] flex items-center gap-1.5">
+                <i class="fa-regular fa-image text-[#c85a28]"></i> Product Image (Upload File or URL)
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+                <input type="file" accept="image/*" onchange="uploadImage(${ci},${ii},this)" class="royal-input p-1.5 text-xs bg-[#f8f0e3]/60 flex-1 file:mr-2.5 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#df6d27] file:text-white hover:file:bg-[#c85a28] cursor-pointer">
+                <input value="${esc(item.image || '')}" placeholder="Image URL (https://...)" onchange="menu[${ci}].items[${ii}].image=this.value.trim();save()" class="royal-input p-2 text-xs flex-1">
               </div>
             </div>
-            <div class="flex gap-2">
-              <button onclick="toggle(${ci},${ii})" class="px-2 py-1 rounded text-xs ${item.available === false ? 'bg-emerald-600 text-white' : 'bg-amber-100'}">${item.available === false ? 'Turn ON' : 'Turn OFF'}</button>
-              <button onclick="removeItem(${ci},${ii})" class="text-red-600 px-2">✕</button>
+
+            <div class="flex justify-start md:justify-end items-center pt-1 md:border-t md:border-[#efe1cc]">
+              ${item.image ? `<img src="${esc(item.image)}" onerror="this.style.display='none'" class="w-16 h-16 object-cover rounded-xl border-2 border-[#d69a3f]/50 shadow-sm" alt="${esc(item.name)} preview">` : `<div class="w-16 h-16 rounded-xl border border-dashed border-[#dec8ad] bg-[#f8f0e3]/50 flex items-center justify-center text-[10px] text-[#8c7362] font-medium text-center px-1">No Image</div>`}
             </div>
-            ${item.image ? `<img src="${esc(item.image)}" onerror="this.style.display='none'" class="w-16 h-16 object-cover rounded-lg border" alt="${esc(item.name)} preview">` : ''}
           </div>
         `).join('')}
       </div>
-      <button onclick="newItem(${ci})" class="mt-3 text-sm text-emerald-700 font-bold">+ Add item to ${esc(cat.category)}</button>
+
+      <button onclick="newItem(${ci})" class="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#9c3d16] hover:text-[#fffaf3] bg-[#ffebd0] hover:bg-[#df6d27] border border-[#df6d27]/40 px-4 py-2 rounded-xl font-bold transition shadow-sm">
+        <i class="fa-solid fa-plus"></i>
+        <span>Add item to ${esc(cat.category)}</span>
+      </button>
     </section>
   `).join('');
 }
