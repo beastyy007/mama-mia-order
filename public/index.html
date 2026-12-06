@@ -1,278 +1,1740 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
     <title>Mama Mia Artisan Kitchen | QR Ordering</title>
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- Luxury Editorial Serif & Modern Geometric Sans Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
-        :root { --menu-cream: #fbf8f3; --menu-green: #315d20; --menu-red: #b8241d; }
-        .menu-paper { background: var(--menu-cream); }
-        .menu-sec { border-bottom: 1px solid #eadfd5; padding-bottom: 1.25rem; }
-        .menu-section-title { color: var(--menu-red); letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 5px; }
-        .menu-subtitle { color: var(--menu-red); letter-spacing: .05em; text-transform: uppercase; }
-        .menu-item { background: transparent; border: 0; box-shadow: none; border-radius: 0; }
-        .menu-item h4 { letter-spacing: .08em; }
-        .menu-item p { letter-spacing: .04em; }
-        .menu-price { color: var(--menu-red); }
-        .menu-badge { background: #fff36b; color: #292500; font-size: 9px; padding: 2px 5px; border-radius: 3px; font-weight: 700; white-space: nowrap; }
+        /* ==========================================================================
+           MAMA MIA ARTISAN KITCHEN - ROYAL BURGUNDY, ANTIQUE GOLD & PARCHMENT
+           ========================================================================== */
+        :root {
+            --royal-obsidian: #120b09;
+            --royal-burgundy-dark: #2c0e12;
+            --royal-burgundy: #5e1720;
+            --royal-crimson: #9e2228;
+            --royal-gold: #d89b3c;
+            --royal-gold-bright: #f4d084;
+            --royal-gold-muted: rgba(216, 155, 60, 0.28);
+            --parchment-ivory: #fffdf9;
+            --parchment-cream: #faf4e8;
+            --parchment-sand: #f1e5d1;
+            --ink-espresso: #1e1511;
+            --ink-umber: #685649;
+            --glass-surface: rgba(255, 252, 246, 0.82);
+            --shadow-royal: 0 20px 48px -14px rgba(34, 9, 13, 0.22);
+            --shadow-card: 0 10px 28px -8px rgba(48, 22, 12, 0.09);
+            --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            background-color: var(--royal-obsidian);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--ink-espresso);
+            margin: 0;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 6% 0%, rgba(216, 155, 60, 0.18) 0%, transparent 34rem),
+                radial-gradient(circle at 95% 12%, rgba(158, 34, 40, 0.09) 0%, transparent 32rem),
+                linear-gradient(180deg, var(--parchment-ivory) 0%, var(--parchment-cream) 52%, var(--parchment-sand) 100%);
+            position: relative;
+        }
+
+        /* Subtle Royal Damask / Linen Grain Texture */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.34;
+            background-image:
+                radial-gradient(rgba(94, 23, 32, 0.35) 0.55px, transparent 0.55px),
+                radial-gradient(rgba(180, 124, 34, 0.28) 0.55px, transparent 0.55px);
+            background-size: 22px 22px, 37px 37px;
+            background-position: 0 0, 13px 17px;
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.25) 75%, transparent);
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(241, 229, 209, 0.55); }
+        ::-webkit-scrollbar-thumb { background: rgba(158, 34, 40, 0.32); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(216, 155, 60, 0.7); }
+
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ==========================================================================
+           ROYAL HEADER & VIEW SWITCHER
+           ========================================================================== */
+        .royal-header {
+            background: linear-gradient(125deg, rgba(16, 10, 8, 0.98) 0%, rgba(46, 13, 18, 0.97) 52%, rgba(88, 22, 29, 0.96) 100%);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border-bottom: 1px solid rgba(244, 208, 132, 0.28);
+            box-shadow: 0 14px 38px rgba(16, 6, 8, 0.34);
+        }
+
+        .royal-top-strip {
+            background: linear-gradient(90deg, rgba(216, 155, 60, 0.08), rgba(244, 208, 132, 0.22), rgba(216, 155, 60, 0.08));
+            border-bottom: 1px solid rgba(244, 208, 132, 0.16);
+            color: var(--royal-gold-bright);
+            font-size: clamp(0.58rem, 1.6vw, 0.68rem);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: #4ade80;
+            box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75);
+            animation: livePulse 2s infinite;
+        }
+
+        @keyframes livePulse {
+            0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75); }
+            70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+        }
+
+        .royal-crest {
+            background: radial-gradient(circle at 30% 25%, #f4d084 0%, #c98624 58%, #6e1820 100%);
+            border: 1.5px solid rgba(255, 236, 189, 0.75);
+            box-shadow: 0 6px 20px rgba(216, 155, 60, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+            overflow: hidden;
+        }
+
+        .royal-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 999px;
+            display: block;
+        }
+
+        .royal-hero-logo-ring {
+            width: clamp(6.5rem, 15vw, 10.5rem);
+            height: clamp(6.5rem, 15vw, 10.5rem);
+            border-radius: 999px;
+            padding: 4px;
+            background: linear-gradient(135deg, rgba(244, 208, 132, 0.45), rgba(216, 155, 60, 0.14));
+            border: 1px solid rgba(244, 208, 132, 0.34);
+            box-shadow: 0 16px 36px rgba(14, 4, 6, 0.36);
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+
+        .table-badge-btn {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+            border: 1px solid rgba(244, 208, 132, 0.48);
+            backdrop-filter: blur(10px);
+            transition: all 0.25s var(--ease-royal);
+        }
+        .table-badge-btn:hover {
+            background: rgba(216, 155, 60, 0.22);
+            border-color: var(--royal-gold-bright);
+            transform: translateY(-1px);
+        }
+
+        /* ==========================================================================
+           ROYAL EDITORIAL HERO BANNER
+           ========================================================================== */
+        .royal-hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: clamp(22px, 3.5vw, 32px);
+            background:
+                radial-gradient(circle at 86% 18%, rgba(244, 208, 132, 0.25) 0%, transparent 45%),
+                linear-gradient(122deg, #1d090d 0%, #58151e 48%, #8f2a24 82%, #b87328 100%);
+            border: 1px solid rgba(244, 208, 132, 0.34);
+            box-shadow: var(--shadow-royal);
+            color: var(--parchment-ivory);
+        }
+
+        .royal-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 235, 190, 0.15) 1px, transparent 1px);
+            background-size: 22px 22px;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        .royal-hero-emblem {
+            position: absolute;
+            right: -1.2rem;
+            top: -1.8rem;
+            font-size: clamp(7.5rem, 18vw, 13.5rem);
+            line-height: 1;
+            color: rgba(244, 208, 132, 0.12);
+            pointer-events: none;
+            user-select: none;
+            animation: crestFloat 40s linear infinite;
+        }
+
+        @keyframes crestFloat {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==========================================================================
+           STICKY FILTER DOCK & ROYAL MENU CARDS
+           ========================================================================== */
+        .royal-filter-dock {
+            position: sticky;
+            top: 108px;
+            z-index: 30;
+            background: rgba(250, 244, 232, 0.88);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(158, 34, 40, 0.14);
+            box-shadow: 0 12px 28px -10px rgba(46, 14, 18, 0.12);
+            border-radius: 22px;
+        }
+
+        @media (max-width: 640px) {
+            .royal-filter-dock {
+                top: 102px;
+                border-radius: 18px;
+            }
+        }
+
+        .cat-pill {
+            transition: all 0.24s var(--ease-royal);
+            border: 1px solid rgba(158, 34, 40, 0.18);
+            background: rgba(255, 255, 255, 0.78);
+            color: var(--ink-espresso);
+            white-space: nowrap;
+        }
+        .cat-pill:hover {
+            border-color: var(--royal-gold);
+            background: #ffffff;
+            transform: translateY(-1px);
+        }
+        .cat-pill.active {
+            background: linear-gradient(135deg, #2c0e12 0%, #7d1c24 100%);
+            color: #fffdf9;
+            border-color: rgba(244, 208, 132, 0.55);
+            box-shadow: 0 6px 18px rgba(78, 18, 24, 0.26);
+        }
+
+        .filter-chip {
+            transition: all 0.2s ease;
+            border: 1px solid rgba(158, 34, 40, 0.12);
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--ink-umber);
+        }
+        .filter-chip.active {
+            background: rgba(216, 155, 60, 0.22);
+            border-color: rgba(180, 118, 26, 0.55);
+            color: #5e1720;
+            font-weight: 700;
+        }
+
+        .royal-paper-card {
+            background: var(--glass-surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(158, 34, 40, 0.13);
+            border-radius: 26px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .royal-section-title {
+            color: var(--royal-crimson);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .royal-section-title::after {
+            content: '';
+            display: block;
+            height: 2px;
+            width: 42px;
+            background: linear-gradient(90deg, var(--royal-crimson), var(--royal-gold));
+            border-radius: 999px;
+        }
+
+        .royal-dish-item {
+            background: rgba(255, 255, 255, 0.76);
+            border: 1px solid rgba(158, 34, 40, 0.11);
+            border-radius: 20px;
+            transition: all 0.3s var(--ease-royal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .royal-dish-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--royal-burgundy), var(--royal-gold));
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .royal-dish-item:hover {
+            background: #ffffff;
+            transform: translateY(-3px);
+            border-color: rgba(216, 155, 60, 0.45);
+            box-shadow: 0 14px 30px -10px rgba(78, 22, 24, 0.14);
+        }
+
+        .royal-dish-item:hover::before {
+            opacity: 1;
+        }
+
+        .royal-dish-item.unavailable {
+            opacity: 0.62;
+            background: rgba(245, 240, 232, 0.75);
+        }
+
+        .veg-mark {
+            width: 15px;
+            height: 15px;
+            border-radius: 4px;
+            border: 1.5px solid #15803d;
+            background: #f0fdf4;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .veg-mark span {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: #15803d;
+        }
+
+        .royal-badge {
+            background: linear-gradient(135deg, #fef08a, #facc15);
+            color: #292500;
+            border: 1px solid rgba(161, 98, 7, 0.28);
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            padding: 2px 7px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .btn-royal-add {
+            background: linear-gradient(135deg, #fffdf9, #f7ede0);
+            border: 1.5px solid rgba(158, 34, 40, 0.34);
+            color: var(--royal-crimson);
+            font-weight: 700;
+            border-radius: 12px;
+            transition: all 0.22s var(--ease-royal);
+        }
+        .btn-royal-add:hover:not(:disabled) {
+            background: linear-gradient(135deg, #5e1720, #9e2228);
+            color: #ffffff;
+            border-color: var(--royal-burgundy);
+            transform: scale(1.03);
+            box-shadow: 0 6px 16px rgba(126, 23, 32, 0.25);
+        }
+        .btn-royal-add:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .royal-stepper {
+            background: linear-gradient(135deg, #2c0e12, #6b1922);
+            color: #fffdf9;
+            border: 1px solid rgba(244, 208, 132, 0.45);
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(54, 14, 19, 0.24);
+        }
+
+        /* ==========================================================================
+           CART BAR & RESPONSIVE DRAWER (BOTTOM SHEET ON MOBILE / SIDE ON DESKTOP)
+           ========================================================================== */
+        .royal-cart-bar {
+            background: linear-gradient(120deg, rgba(18, 10, 9, 0.97), rgba(58, 16, 22, 0.97));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(244, 208, 132, 0.38);
+            box-shadow: 0 -14px 38px rgba(18, 6, 8, 0.35);
+            padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+            transition: transform 0.38s var(--ease-royal);
+        }
+
+        .cart-sheet {
+            background: var(--parchment-ivory);
+            transition: transform 0.35s var(--ease-royal);
+        }
+
+        @media (max-width: 639px) {
+            .cart-overlay {
+                align-items: flex-end !important;
+                justify-content: center !important;
+            }
+            .cart-sheet {
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                max-height: 92dvh !important;
+                border-top-left-radius: 28px !important;
+                border-top-right-radius: 28px !important;
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+        }
+
+        @media (min-width: 640px) {
+            .cart-overlay {
+                align-items: stretch !important;
+                justify-content: flex-end !important;
+            }
+            .cart-sheet {
+                width: 100% !important;
+                max-width: 28.5rem !important;
+                height: 100dvh !important;
+                border-top-left-radius: 28px !important;
+                border-bottom-left-radius: 28px !important;
+            }
+        }
+
+        .royal-input {
+            background: #ffffff;
+            border: 1.5px solid #e4d5be;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+        .royal-input:focus {
+            outline: none;
+            border-color: var(--royal-gold);
+            box-shadow: 0 0 0 4px rgba(216, 155, 60, 0.18);
+        }
+
+        .royal-waiter-fab {
+            background: linear-gradient(135deg, #f4d084 0%, #d89b3c 100%);
+            color: #1f120b;
+            border: 2px solid #2c0e12;
+            box-shadow: 0 12px 28px rgba(44, 14, 18, 0.32);
+            transition: all 0.28s var(--ease-royal);
+        }
+        .royal-waiter-fab:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 16px 34px rgba(216, 155, 60, 0.45);
+        }
+
+        @keyframes royalPop {
+            0% { opacity: 0; transform: scale(0.93) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-royal-pop {
+            animation: royalPop 0.28s var(--ease-royal) forwards;
+        }
+
+        .royal-toast {
+            background: rgba(24, 11, 14, 0.96);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(244, 208, 132, 0.45);
+            color: #fffdf9;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+            transition: all 0.32s var(--ease-royal);
+        }
     </style>
 </head>
-<body class="menu-paper text-stone-800 min-h-screen flex flex-col selection:bg-amber-200">
+<body class="selection:bg-amber-200 selection:text-stone-900 flex flex-col">
 
-    <!-- Top Header -->
-    <header class="bg-[#1C1917] text-[#FAF7F2] sticky top-0 z-40 shadow-md">
-        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-full bg-amber-700 flex items-center justify-center font-serif text-xl font-bold text-white shadow">MM</div>
-                <div>
-                    <h1 class="text-lg font-bold tracking-wide">Mama Mia Artisan Kitchen</h1>
-                    <p class="text-xs text-stone-400">Anand, Gujarat • Authentic Italian</p>
+    <!-- ======================================================================
+         ROYAL HEADER WITH TABLE BADGE
+         ====================================================================== -->
+    <header class="royal-header text-[#FAF7F2] sticky top-0 z-40">
+        <!-- Top Status Ribbon -->
+        <div class="royal-top-strip py-1 px-3 text-center flex items-center justify-center gap-2">
+            <span class="live-dot"></span>
+            <span>Mama Mia Artisan Kitchen • Anand, Gujarat • Wood-Fired &amp; Handcrafted</span>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2.5">
+            <!-- Brand Crest & Title -->
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div class="royal-crest w-11 h-11 rounded-full flex items-center justify-center font-serif text-lg font-bold text-white shrink-0">
+                    <img
+                        src="155963.png"
+                        alt="Mama Mia Artisan Kitchen Logo"
+                        class="royal-logo-img"
+                        onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
+                    />
+                    <img id="header-logo-fallback" src="pri.png" alt="Mama Mia Artisan Kitchen logo fallback" class="royal-logo-img hidden" />
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-lg font-bold tracking-wide text-amber-50 truncate">
+                        Mama Mia Artisan Kitchen
+                    </h1>
+                    <p class="text-[11px] text-amber-200/75 truncate hidden sm:block">
+                        Sundaram, Anand - Vidyanagar Rd • Authentic Italian
+                    </p>
                 </div>
             </div>
-            <div id="table-badge" class="bg-amber-600/20 border border-amber-500/50 text-amber-300 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-inner cursor-pointer" onclick="openTableModal()">
-                <i class="fa-solid fa-utensils"></i> <span id="current-table-text">Table: --</span>
-            </div>
+
+            <!-- Table Selector Pill -->
+            <button type="button" id="table-badge" onclick="window.openTableModal()" class="table-badge-btn text-amber-200 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer">
+                <i class="fa-solid fa-chair text-amber-400"></i>
+                <span id="current-table-text">Table: --</span>
+            </button>
         </div>
     </header>
 
-    <!-- Table Selection Modal -->
-    <div id="table-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 text-center">
-            <div class="w-12 h-12 bg-amber-100 text-amber-800 rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-serif">
-                <i class="fa-solid fa-chair"></i>
+    <!-- ======================================================================
+         MAIN CUSTOMER QR ORDERING MENU CONTAINER
+         ====================================================================== -->
+    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-6 pb-32">
+
+        <!-- CUSTOMER QR ORDERING MENU -->
+        <div id="view-menu" class="space-y-5 sm:space-y-6">
+            <!-- Royal Editorial Hero -->
+            <section class="royal-hero p-5 sm:p-8 md:p-10">
+                <div class="royal-hero-emblem" aria-hidden="true">✦</div>
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-300/35 text-amber-200 text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-3">
+                            <i class="fa-solid fa-crown text-amber-300"></i>
+                            <span>Artisan Italian Kitchen • Anand</span>
+                        </div>
+                        <h2 class="font-serif font-bold text-2xl sm:text-4xl md:text-5xl leading-[1.08] mb-2.5">
+                            Handcrafted Italian,<br class="hidden sm:inline"> Crafted to Perfection.
+                        </h2>
+                        <p class="text-xs sm:text-sm md:text-base text-amber-50/80 leading-relaxed max-w-xl">
+                            Freshly rolled pastas, 10&quot; brick-oven pizzas, warm garlic breads &amp; knots, decadent cheesecakes &amp; tiramisu, cookies, and chilled drinks.
+                        </p>
+                    </div>
+
+                    <div id="hero-logo-badge" class="royal-hero-logo-ring shrink-0 self-start sm:self-center">
+                        <img
+                            src="pri.png"
+                            alt="Mama Mia Artisan Kitchen Circular Chef Emblem"
+                            class="royal-logo-img"
+                            onerror="document.getElementById('hero-logo-badge').style.display='none';"
+                        />
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sticky Search & Category Filter Dock -->
+            <section class="royal-filter-dock p-3 sm:p-4 space-y-3" aria-label="Menu Search and Categories">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+                        <input
+                            type="text"
+                            id="menu-search"
+                            oninput="window.handleSearchInput()"
+                            placeholder="Search pasta, pizza, garlic bread, tiramisu, cookies..."
+                            class="royal-input w-full pl-9 pr-8 py-2 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400"
+                        />
+                        <button type="button" id="clear-search-btn" onclick="window.clearMenuSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1" title="Clear search">
+                            <i class="fa-solid fa-circle-xmark text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                        <button type="button" data-avail="all" onclick="window.setAvailFilter('all')" class="filter-chip active px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 cursor-pointer">
+                            All Items
+                        </button>
+                        <button type="button" data-avail="available" onclick="window.setAvailFilter('available')" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 cursor-pointer">
+                            Available Only
+                        </button>
+                        <button type="button" data-avail="featured" onclick="window.setAvailFilter('featured')" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 cursor-pointer">
+                            ★ Highlighted
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category Tabs (PASTA, PIZZA, BREADS, DESSERT, COOKIE, DRINKS) -->
+                <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5">
+                    <!-- Rendered dynamically from menu state -->
+                </div>
+            </section>
+
+            <!-- Menu Sections Container -->
+            <div id="customer-menu-container" class="space-y-6">
+                <!-- Rendered dynamically -->
             </div>
-            <h3 class="text-xl font-bold font-serif text-stone-900 mb-1">Select Your Table</h3>
-            <p class="text-xs text-stone-500 mb-4">Please choose your dining table (1 to 6) to proceed with your order.</p>
-            
-            <div class="grid grid-cols-3 gap-3 mb-5" id="table-buttons">
-                <!-- Generated via JS -->
+
+            <!-- Empty Filter Fallback -->
+            <div id="customer-menu-empty" class="hidden royal-paper-card p-10 text-center space-y-3">
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-stone-900">No Dishes Match Your Filter</h3>
+                <p class="text-xs sm:text-sm text-stone-500">Try clearing your search or selecting another category.</p>
+                <button type="button" onclick="window.resetMenuFilters()" class="bg-[#5e1720] hover:bg-[#7d1c24] text-amber-50 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                    Reset Filters
+                </button>
             </div>
-
-            <button onclick="window.closeTableModal && window.closeTableModal()" class="w-full bg-stone-900 text-white py-2.5 rounded-xl font-medium text-sm hover:bg-stone-800 transition">
-                Confirm Table
-            </button>
-        </div>
-    </div>
-
-    <!-- Main Content Container -->
-    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 pb-28">
-
-        <!-- Menu Masthead -->
-        <section class="text-center py-2 mb-6 border-b border-red-200">
-            <h2 class="text-4xl md:text-5xl font-bold italic tracking-wide text-[#315d20]">MAMA MIA</h2>
-            <p class="text-[10px] uppercase tracking-[.35em] text-stone-600 mt-1">Artisan Kitchen • Italian comfort food</p>
-        </section>
-
-        <!-- Category Navigation Tabs -->
-        <div class="sticky top-[65px] bg-[#FAF7F2]/95 backdrop-blur z-30 py-2 mb-6 -mx-4 px-4 overflow-x-auto no-scrollbar border-b border-stone-200">
-            <div class="flex space-x-2 min-w-max" id="category-tabs">
-                <!-- Dynamically populated -->
-            </div>
-        </div>
-
-        <!-- Menu Items Grid -->
-        <div id="menu-container" class="space-y-10">
-            <!-- Dynamically populated category sections -->
         </div>
 
     </main>
-    <!-- Floating Cart Bar (Mobile bottom bar) -->
-    <div id="cart-bar" class="fixed bottom-0 left-0 right-0 bg-stone-900 text-white p-4 shadow-2xl border-t border-stone-800 z-40 transform translate-y-full transition-transform duration-300">
-        <div class="max-w-4xl mx-auto flex items-center justify-between">
-            <div class="flex items-center space-x-3 cursor-pointer" onclick="window.toggleCartDrawer && window.toggleCartDrawer()">
-                <div class="relative bg-amber-600 w-11 h-11 rounded-full flex items-center justify-center text-white shadow-md">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    <span id="cart-count-badge" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold border-2 border-stone-900">0</span>
+
+    <!-- ======================================================================
+         ROYAL FOOTER
+         ====================================================================== -->
+    <footer class="relative z-10 bg-[#140a0c] text-stone-400 py-8 px-4 text-center text-xs border-t border-amber-400/20">
+        <div class="max-w-5xl mx-auto space-y-2">
+            <div id="footer-logo-wrap" class="w-14 h-14 mx-auto mb-2 rounded-full overflow-hidden border border-amber-400/40 bg-white/95 p-0.5 shadow-md">
+                <img
+                    src="pri.png"
+                    alt="Mama Mia Artisan Kitchen Emblem"
+                    class="royal-logo-img"
+                    onerror="document.getElementById('footer-logo-wrap').style.display='none';"
+                />
+            </div>
+            <p class="font-serif text-amber-100 text-base font-bold tracking-wide">Mama Mia Artisan Kitchen</p>
+            <p class="text-stone-400">Sundaram, Anand - Vidyanagar Rd, Vivekanand Wadi, Anand, Gujarat</p>
+            <p class="text-stone-500">Authentic Wood-Fired &amp; Handcrafted Italian • Pure Vegetarian</p>
+            <div class="pt-2">
+                <a href="kds.html" target="_blank" class="text-amber-400 hover:underline font-semibold">🖥️ Open Kitchen Display System (KDS)</a>
+            </div>
+            <p class="pt-2 text-[11px] text-stone-600">© 2026 Mama Mia Artisan Kitchen • All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         FLOATING CALL WAITER BUTTON & FLOATING CART BAR
+         ====================================================================== -->
+    <div id="waiter-fab-wrap" class="fixed right-4 bottom-24 z-30 transition-all duration-300">
+        <button type="button" onclick="window.openCallModal()" class="royal-waiter-fab p-3.5 sm:px-4 sm:py-3 rounded-full flex items-center gap-2 cursor-pointer" title="Call Waiter">
+            <i class="fa-solid fa-bell text-lg sm:text-base animate-bounce"></i>
+            <span class="text-xs font-extrabold tracking-wide uppercase">Call Waiter</span>
+        </button>
+    </div>
+
+    <div id="cart-bar" class="royal-cart-bar fixed bottom-0 left-0 right-0 text-white px-4 pt-3 z-40 transform translate-y-full">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="window.toggleCartDrawer()">
+                <div class="relative bg-gradient-to-br from-amber-400 to-amber-600 w-11 h-11 rounded-2xl flex items-center justify-center text-stone-950 shadow-lg">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="cart-count-badge" class="absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[10px] min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center font-extrabold border-2 border-[#1c0c0f]">0</span>
                 </div>
                 <div>
-                    <p class="text-xs text-stone-400 font-medium">Total Amount</p>
-                    <p class="text-lg font-bold font-serif text-amber-400" id="cart-bar-total">₹0</p>
+                    <p class="text-[11px] text-amber-200/75 font-medium uppercase tracking-wider">Total Amount</p>
+                    <p class="text-lg sm:text-xl font-bold font-serif text-amber-400 tabular-nums" id="cart-bar-total">₹0</p>
                 </div>
             </div>
-            <button onclick="window.toggleCartDrawer && window.toggleCartDrawer()" class="bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold px-6 py-3 rounded-xl shadow-lg transition flex items-center gap-2 text-sm">
+            <button type="button" onclick="window.toggleCartDrawer()" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 font-extrabold px-5 sm:px-7 py-3 rounded-xl shadow-lg transition flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider cursor-pointer">
                 <span>View Cart</span>
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
         </div>
     </div>
 
+    <!-- ======================================================================
+         MODALS & CART DRAWER
+         ====================================================================== -->
 
-    <footer class="bg-stone-900 text-stone-400 py-6 text-center text-xs border-t border-stone-800">
-        <p class="font-serif text-stone-300 text-sm mb-1">Mama Mia Artisan Kitchen</p>
-        <p>Sundaram, Anand - Vidyanagar Rd, Vivekanand Wadi, Anand, Gujarat</p>
-        <p class="mt-2 text-stone-500">© 2026 Mama Mia Artisan Kitchen • All rights reserved.</p>
-        <p class="mt-1 text-stone-500">Devloped by <a href="https://www.strojan.in" target="_blank" class="text-amber-500 hover:underline">STROJAN</a></p>
-        <div class="mt-3">
-            <a href="kds.html" target="_blank" class="text-amber-500 hover:underline font-semibold">🖥️ Open Kitchen Display System (KDS)</a>
+    <!-- Table Selection Modal -->
+    <div id="table-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
+        <div class="animate-royal-pop bg-[#fffdf9] rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-amber-900/15 text-center">
+            <div class="w-12 h-12 bg-amber-100 text-[#5e1720] rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl border border-amber-200">
+                <i class="fa-solid fa-chair"></i>
+            </div>
+            <h3 class="text-2xl font-bold font-serif text-stone-900 mb-1">Select Your Table</h3>
+            <p class="text-xs text-stone-500 mb-4">Choose dining table 1–6 or Pickup / Self-Service.</p>
+
+            <div class="grid grid-cols-3 gap-2.5 mb-5" id="table-buttons">
+                <!-- Generated via JS -->
+            </div>
+
+            <button type="button" onclick="window.closeTableModal()" class="w-full bg-[#2c0e12] hover:bg-[#46151c] text-amber-50 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-lg cursor-pointer">
+                Confirm Table
+            </button>
         </div>
-    </footer>
-
-    <script type="module" src="menuData.js"></script>
-    <script type="module" src="app.js"></script>
-
-    <!-- Call Waiter Floating Button -->
-    <div class="fixed bottom-20 right-4 z-40">
-        <button onclick="openCallModal()" class="bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold p-3.5 rounded-full shadow-2xl flex items-center justify-center transition border-2 border-stone-900 group" title="Call Waiter">
-            <i class="fa-solid fa-bell text-xl animate-bounce"></i>
-            <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out text-xs font-semibold px-0 group-hover:px-2">Call Waiter</span>
-        </button>
     </div>
 
     <!-- Call Waiter Modal -->
-    <div id="call-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 text-center">
-            <div class="w-12 h-12 bg-amber-100 text-amber-800 rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-serif">
+    <div id="call-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
+        <div class="animate-royal-pop bg-[#fffdf9] rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-amber-900/15 text-center">
+            <div class="w-12 h-12 bg-amber-100 text-[#5e1720] rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl border border-amber-200">
                 <i class="fa-solid fa-bell"></i>
             </div>
-            <h3 class="text-xl font-bold font-serif text-stone-900 mb-1">Call Waiter to Table</h3>
-            <p class="text-xs text-stone-500 mb-4">Select the reason for calling assistance to <span id="call-modal-table" class="font-bold text-amber-700">Table --</span>.</p>
-            
+            <h3 class="text-2xl font-bold font-serif text-stone-900 mb-1">Call Waiter to Table</h3>
+            <p class="text-xs text-stone-500 mb-4">
+                Select assistance reason for <span id="call-modal-table" class="font-bold text-[#9e2228]">Table --</span>.
+            </p>
+
             <div class="grid grid-cols-2 gap-2.5 mb-5">
-                <button onclick="submitCall('Water')" class="p-3 bg-stone-50 hover:bg-amber-50 border border-stone-200 hover:border-amber-400 rounded-xl text-xs font-semibold text-stone-800 transition flex flex-col items-center gap-1.5">
+                <button type="button" onclick="window.submitCall('Water')" class="p-3 bg-white hover:bg-amber-50 border border-stone-200 hover:border-amber-400 rounded-xl text-xs font-bold text-stone-800 transition flex flex-col items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-glass-water text-base text-amber-600"></i>
                     <span>Water</span>
                 </button>
-                <button onclick="submitCall('Bill')" class="p-3 bg-stone-50 hover:bg-amber-50 border border-stone-200 hover:border-amber-400 rounded-xl text-xs font-semibold text-stone-800 transition flex flex-col items-center gap-1.5">
+                <button type="button" onclick="window.submitCall('Bill')" class="p-3 bg-white hover:bg-amber-50 border border-stone-200 hover:border-amber-400 rounded-xl text-xs font-bold text-stone-800 transition flex flex-col items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-file-invoice-dollar text-base text-amber-600"></i>
                     <span>Bill / Checkout</span>
                 </button>
-                <button onclick="submitCall('Cutlery')" class="p-3 bg-stone-50 hover:bg-amber-50 border border-stone-200 hover:border-amber-400 rounded-xl text-xs font-semibold text-stone-800 transition flex flex-col items-center gap-1.5">
+                <button type="button" onclick="window.submitCall('Cutlery')" class="p-3 bg-white hover:bg-amber-50 border border-stone-200 hover:border-amber-400 rounded-xl text-xs font-bold text-stone-800 transition flex flex-col items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-utensils text-base text-amber-600"></i>
                     <span>Cutlery / Napkins</span>
                 </button>
-                <button onclick="submitCall('General Assistance')" class="p-3 bg-stone-50 hover:bg-amber-50 border border-stone-200 hover:border-amber-400 rounded-xl text-xs font-semibold text-stone-800 transition flex flex-col items-center gap-1.5">
+                <button type="button" onclick="window.submitCall('General Assistance')" class="p-3 bg-white hover:bg-amber-50 border border-stone-200 hover:border-amber-400 rounded-xl text-xs font-bold text-stone-800 transition flex flex-col items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-user-tie text-base text-amber-600"></i>
                     <span>Waiter / General</span>
                 </button>
             </div>
 
-            <button onclick="closeCallModal()" class="w-full bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold py-2.5 rounded-xl text-xs transition">
+            <button type="button" onclick="window.closeCallModal()" class="w-full bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider transition cursor-pointer">
                 Cancel
             </button>
         </div>
     </div>
-    
-    <script>
-        window.openCallModal = function () {
-            const tbl = localStorage.getItem('m_tbl');
-            if (!tbl) {
-                alert('Please select your table first!');
-                window.openTbl && window.openTbl();
-                return;
-            }
-            document.getElementById('call-modal-table').textContent = tbl.toLowerCase().includes('pickup') ? tbl : 'Table #' + tbl;
-            document.getElementById('call-modal').classList.remove('hidden');
-        }
-        window.closeCallModal = function () {
-            document.getElementById('call-modal').classList.add('hidden');
-        };
-        window.submitCall = async function (reason) {
-            const tbl = localStorage.getItem('m_tbl');
-            if (!tbl) { alert('Table not selected'); return; }
-            try {
-                const res = await fetch('/api/calls', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ table: tbl, reason })
-                });
-                if (res.ok) {
-                    closeCallModal();
-                    alert('Waiter called for ' + (tbl.toLowerCase().includes('pickup') ? tbl : 'Table #' + tbl) + ' (' + reason + ')! Kitchen & staff notified.');
-                } else {
-                    alert('Failed to call waiter. Please try again.');
-                }
-            } catch (e) {
-                console.error(e);
-                alert('Network error calling waiter.');
-            }
-        }
-    </script>
-</body>
-</html>
-    <!-- Full Cart Drawer Modal -->
-    <div id="cart-drawer" class="fixed inset-0 bg-black/60 z-50 flex justify-end hidden backdrop-blur-sm">
-        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl transform transition-transform duration-300">
-            <!-- Drawer Header -->
-            <div class="p-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-basket-shopping text-amber-700 text-lg"></i>
-                    <h2 class="font-serif font-bold text-lg text-stone-900">Your Order Cart</h2>
+
+    <!-- Responsive Cart Drawer Modal -->
+    <div id="cart-drawer" class="cart-overlay fixed inset-0 bg-black/70 z-50 flex hidden backdrop-blur-sm" onclick="if(event.target === this) window.toggleCartDrawer()">
+        <div class="cart-sheet flex flex-col shadow-2xl overflow-hidden">
+            <div class="sm:hidden pt-2.5 pb-1 flex justify-center bg-[#faf4e8]">
+                <span class="w-10 h-1.5 rounded-full bg-stone-300"></span>
+            </div>
+
+            <div class="p-4 border-b border-stone-200 flex items-center justify-between bg-[#faf4e8]">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-[#5e1720] flex items-center justify-center">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-serif font-bold text-lg text-stone-900 leading-tight">Your Order Cart</h2>
+                        <p class="text-[11px] font-semibold text-[#9e2228]" id="cart-drawer-table">Table: --</p>
+                    </div>
                 </div>
-                <button onclick="window.toggleCartDrawer && window.toggleCartDrawer()" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-700 flex items-center justify-center transition">
+                <button type="button" onclick="window.toggleCartDrawer()" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-700 flex items-center justify-center transition cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <!-- Drawer Body -->
-            <div class="flex-1 overflow-y-auto p-4 space-y-4" id="cart-items-container">
-                <!-- Cart items list -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-3" id="cart-items-container">
+                <!-- Populated dynamically -->
             </div>
 
-            <!-- Customer Details & Order Notes -->
-            <div class="p-4 bg-stone-50 border-t border-stone-200 space-y-3">
-                <div class="grid grid-cols-2 gap-2">
+            <div class="p-4 bg-[#faf4e8] border-t border-stone-200 space-y-2.5">
+                <div class="grid grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-xs font-semibold text-stone-600 mb-1">Your Name <span class="text-red-500">*</span></label>
-                        <input type="text" id="cust-name" placeholder="Required" required class="w-full text-sm border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-600 focus:outline-none">
+                        <label class="block text-[11px] font-bold text-stone-700 mb-1">Your Name <span class="text-red-600">*</span></label>
+                        <input type="text" id="cust-name" placeholder="Required" required class="royal-input w-full text-xs sm:text-sm px-3 py-2">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-600 mb-1">Phone Number <span class="text-red-500">*</span></label>
-                        <input type="tel" id="cust-phone" placeholder="Required (10 digits)" required class="w-full text-sm border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-600 focus:outline-none">
+                        <label class="block text-[11px] font-bold text-stone-700 mb-1">Phone Number <span class="text-red-600">*</span></label>
+                        <input type="tel" id="cust-phone" placeholder="Required (10 digits)" required class="royal-input w-full text-xs sm:text-sm px-3 py-2">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-stone-600 mb-1">Special Cooking Instructions</label>
-                    <input type="text" id="cust-notes" placeholder="e.g. Less spicy, extra cheese..." class="w-full text-sm border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-600 focus:outline-none">
+                    <label class="block text-[11px] font-bold text-stone-700 mb-1">Special Cooking Instructions</label>
+                    <input type="text" id="cust-notes" placeholder="e.g. Less spicy, extra cheese..." class="royal-input w-full text-xs sm:text-sm px-3 py-2">
                 </div>
             </div>
 
-            <!-- Drawer Footer / Checkout -->
             <div class="p-4 border-t border-stone-200 bg-white space-y-3">
-                <div class="space-y-1.5 text-sm">
-    <div class="flex justify-between text-stone-600">
-        <span>Subtotal</span>
-        <span id="cart-subtotal">₹0</span>
-    </div>
-    <div class="flex justify-between font-bold text-base text-stone-900 border-t pt-1.5">
-        <span>Grand Total</span>
-        <span id="cart-grand-total" class="text-amber-700">₹0</span>
-    </div>
-</div>
+                <div class="space-y-1.5 text-xs sm:text-sm tabular-nums">
+                    <div class="flex justify-between text-stone-600">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal" class="font-semibold text-stone-800">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-stone-600">
+                        <span>Taxes</span>
+                        <span id="cart-tax" class="font-semibold text-stone-800">₹0</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-base sm:text-lg text-stone-900 border-t border-stone-200 pt-1.5">
+                        <span class="font-serif">Grand Total</span>
+                        <span id="cart-grand-total" class="text-[#9e2228] font-extrabold">₹0</span>
+                    </div>
+                </div>
 
-                <div class="grid grid-cols-2 gap-2 pt-2">
-                    <button onclick="window.placeOrder && window.placeOrder('kitchen')" class="bg-stone-900 hover:bg-stone-800 text-white font-semibold py-3 px-4 rounded-xl text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-bell-concierge"></i> Send to Kitchen
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="window.placeOrder('kitchen')" class="bg-[#2c0e12] hover:bg-[#49151d] text-amber-50 font-bold py-3 px-3 rounded-xl text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-bell-concierge text-amber-300"></i>
+                        <span>Send to Kitchen</span>
                     </button>
-                    <button onclick="window.placeOrder && window.placeOrder('whatsapp')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-4 rounded-xl text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5">
-                        <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+                    <button type="button" onclick="window.placeOrder('whatsapp')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-3 rounded-xl text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>WhatsApp</span>
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-
-    <!-- Success Modal -->
-    <div id="success-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+    <!-- Order Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
+        <div class="animate-royal-pop bg-[#fffdf9] rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4 border border-amber-900/15">
             <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
                 <i class="fa-solid fa-check"></i>
             </div>
             <h3 class="text-2xl font-bold font-serif text-stone-900">Order Placed!</h3>
-            <p class="text-xs text-stone-600" id="success-message">Your order has been successfully sent to the kitchen.</p>
-            <div class="bg-stone-50 p-3 rounded-2xl text-xs text-stone-500 border border-stone-200" id="success-order-id">
+            <p class="text-xs sm:text-sm text-stone-600" id="success-message">Your order has been successfully sent to the kitchen.</p>
+            <div class="bg-[#faf4e8] p-3 rounded-2xl text-xs text-stone-700 border border-amber-900/15 font-semibold" id="success-order-id">
                 Order ID: #ORD-12345
             </div>
-            <button onclick="window.closeSuccessModal && window.closeSuccessModal()" class="w-full bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold py-3 rounded-xl text-sm shadow transition">
+            <button type="button" onclick="window.closeSuccessModal()" class="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 font-extrabold py-3 rounded-xl text-xs uppercase tracking-wider shadow transition cursor-pointer">
                 Order More Items
             </button>
         </div>
     </div>
+
+    <!-- Non-Blocking Toast Notification -->
+    <div id="royal-toast" class="royal-toast fixed top-28 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs sm:text-sm font-semibold opacity-0 pointer-events-none translate-y-[-10px] max-w-[92vw]">
+        <i id="royal-toast-icon" class="fa-solid fa-circle-check text-amber-400 shrink-0"></i>
+        <span id="royal-toast-text">Updated</span>
+    </div>
+
+    <!-- ======================================================================
+         APPLICATION SCRIPT (MENU DATA + QR ORDERING + CART + WAITER CALL)
+         ====================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ------------------------------------------------------------------
+               1. EXACT MENU DATA (CLEANED ENCODING: ₹, Jalapeños, exact names)
+               ------------------------------------------------------------------ */
+            const INITIAL_MENU_DATA = [
+                {
+                    category: "PASTA",
+                    subtitle: "Fettuccine Pasta",
+                    portion: "250g | ₹229",
+                    items: [
+                        {
+                            name: "Creamy Mushroom Alfredo",
+                            price: 229,
+                            badge: "",
+                            description: "Fettuccine pasta, basil, garlic, Alfredo sauce",
+                            available: true,
+                            image: ""
+                        },
+                        {
+                            name: "Aglio Olio",
+                            price: 229,
+                            description: "Spaghetti pasta, Parmesan cheese, garlic, EVOO sauce",
+                            available: true
+                        },
+                        {
+                            name: "Pesto Spaghetti",
+                            price: 229,
+                            description: "Spaghetti pasta, cherry tomatoes, pesto sauce",
+                            available: true
+                        },
+                        {
+                            name: "Classic Pomodoro",
+                            price: 229,
+                            description: "Spaghetti pasta, cherry tomatoes, basil, Pomodoro sauce",
+                            available: true
+                        },
+                        {
+                            name: "Spinach & Cheese Ravioli",
+                            price: 259,
+                            section: "Ravioli Pasta",
+                            portion: "250g [10P] | ₹259",
+                            badge: "",
+                            description: "White sauce, garlic sauce",
+                            available: true
+                        },
+                        {
+                            name: "Pesto Paneer",
+                            price: 259,
+                            description: "Pink sauce, garlic sauce",
+                            available: true
+                        },
+                        {
+                            name: "Cheese Corn Jalapeños",
+                            price: 259,
+                            description: "Pink sauce, garlic sauce",
+                            available: true
+                        },
+                        {
+                            name: "Roasted Garlic Parmesan",
+                            price: 259,
+                            description: "White sauce",
+                            available: true
+                        },
+                        {
+                            name: "Forest Mushroom",
+                            price: 259,
+                            description: "Pesto sauce",
+                            available: true
+                        },
+                        {
+                            name: "Pesto Gnocchi",
+                            price: 259,
+                            section: "Gnocchi Pasta",
+                            portion: "250g | ₹259",
+                            description: "Cherry tomatoes, zucchini, Parmesan cheese, pesto sauce",
+                            available: true
+                        },
+                        {
+                            name: "Pomodoro Gnocchi",
+                            price: 259,
+                            description: "Spaghetti pasta, cherry tomatoes, basil, Pomodoro sauce",
+                            available: true
+                        }
+                    ]
+                },
+                {
+                    category: "PIZZA",
+                    subtitle: "Make Your Own",
+                    portion: "Size : 10\" | ₹369",
+                    items: [
+                        {
+                            name: "Make Your Own Pizza",
+                            price: 369,
+                            description: "Choose your crust: Classic Italian, Flour, Multigrain Wellness. Pick your sauce: Pizza, Pesto, Garlic, Angry. Toppings: any five, extra ₹30 each. Drizzle: any one.",
+                            badge: "Any One",
+                            available: true
+                        },
+                        {
+                            name: "Margherita Pizza",
+                            price: 399,
+                            section: "Classic Italian",
+                            portion: "Size : 10\" | ₹399",
+                            description: "Pizza sauce, fresh mozzarella, fresh basil leaves, olive oil",
+                            available: true
+                        },
+                        {
+                            name: "Pesto Pizza",
+                            price: 419,
+                            badge: "",
+                            description: "Pesto sauce, fresh mozzarella, cherry tomatoes, bell pepper, pesto drizzle, olive oil",
+                            available: true
+                        },
+                        {
+                            name: "Garden Harvest Pizza",
+                            price: 419,
+                            description: "Pizza sauce, fresh mozzarella, onions, bell pepper, olives, tomatoes, olive oil",
+                            available: true
+                        },
+                        {
+                            name: "Truffle Wild Mushroom",
+                            price: 449,
+                            description: "Garlic sauce, button mushroom, caramelized onion, fresh mozzarella, Parmesan cheese",
+                            available: true
+                        },
+                        {
+                            name: "Roasted Veggies Pesto Pizza",
+                            price: 439,
+                            description: "Pesto sauce, zucchini, bell peppers, roasted corn, olive, fresh mozzarella",
+                            available: true
+                        },
+                        {
+                            name: "Spicy Paneer Arrabbiata",
+                            price: 449,
+                            section: "Indo Fusion Pizza",
+                            portion: "Size : 10\" | ₹449",
+                            description: "Angry sauce, peri peri paneer, onion, jalapeños, bell pepper, fresh mozzarella, chilli oil drizzle",
+                            available: true
+                        },
+                        {
+                            name: "The Tikka Affair",
+                            price: 449,
+                            description: "Angry sauce, tandoori paneer, onion, olives, bell pepper, fresh mozzarella, pesto drizzle",
+                            available: true
+                        },
+                        {
+                            name: "Chilli Bazar",
+                            price: 449,
+                            badge: "🌶️",
+                            description: "Angry sauce, roasted corn, jalapeños, bell peppers, red paprika, fresh mozzarella, chipotle mayo drizzle",
+                            available: true
+                        }
+                    ]
+                },
+                {
+                    category: "BREADS",
+                    subtitle: "Garlic Bread",
+                    portion: "",
+                    items: [
+                        {
+                            name: "Classic Garlic Bread",
+                            price: 189,
+                            badge: "Four Pieces",
+                            description: "Slow roasted garlic paste, fresh mozzarella, oregano, Parmesan",
+                            available: true
+                        },
+                        {
+                            name: "Tandoori Paneer",
+                            price: 189,
+                            description: "Garlic butter, tandoori paneer, fresh mozzarella",
+                            available: true
+                        },
+                        {
+                            name: "Pesto Bruschetta",
+                            price: 229,
+                            badge: "⭐",
+                            description: "Tomatoes, fresh sliced mozzarella, pesto paste, olive oil",
+                            available: true
+                        },
+                        {
+                            name: "Golden Garlic Knots",
+                            price: 199,
+                            description: "Golden baked garlic knots",
+                            available: true
+                        },
+                        {
+                            name: "Desi Tandoori Knots",
+                            price: 209,
+                            description: "Tandoori-style garlic knots",
+                            available: true
+                        },
+                        {
+                            name: "Firecracker Peri Peri Knots",
+                            price: 209,
+                            description: "Spicy peri peri garlic knots",
+                            available: true
+                        },
+                        {
+                            name: "Tandoori Panner",
+                            price: 209,
+                            description: "Garlic butter, tandoori panner, fresh mozzarella",
+                            available: true
+                        }
+                    ]
+                },
+                {
+                    category: "DESSERT",
+                    subtitle: "Cheesecake",
+                    portion: "180/500g | ₹189/699",
+                    items: [
+                        {
+                            name: "New York Style",
+                            price: 189,
+                            description: "Topped with caramel / chocolate",
+                            available: true
+                        },
+                        {
+                            name: "Biscoff",
+                            price: 189,
+                            description: "Topped with melted Biscoff spread",
+                            available: true
+                        },
+                        {
+                            name: "Blueberry",
+                            price: 189,
+                            badge: "",
+                            description: "Topped with blueberry sauce",
+                            available: true
+                        },
+                        {
+                            name: "Belgian Chocolate",
+                            price: 189,
+                            description: "Topped with chocolate shards",
+                            available: true
+                        },
+                        {
+                            name: "Key Lime",
+                            price: 189,
+                            description: "Topped with whipped cream & lime zest",
+                            available: true
+                        },
+                        {
+                            name: "Classic Tiramisu",
+                            price: 249,
+                            section: "Tiramisu",
+                            portion: "250g | ₹249",
+                            badge: "",
+                            description: "Layers of espresso soaked biscuits, creamy mascarpone, and cocoa dusted to perfection",
+                            available: true
+                        },
+                        {
+                            name: "Biscoff Tiramisu",
+                            price: 269,
+                            description: "Creamy tiramisu layered with lotus biscoff spread and biscuit crumble for a rich caramelized finish",
+                            available: true
+                        },
+                        {
+                            name: "Strawberry Tiramisu",
+                            price: 259,
+                            description: "A refreshing twist on the Italian classic with fresh strawberries, silky macaroons, and delicate berry layers",
+                            available: true
+                        }
+                    ]
+                },
+                {
+                    category: "COOKIE",
+                    subtitle: "",
+                    portion: "",
+                    items: [
+                        {
+                            name: "Chocolate Chips",
+                            price: 79,
+                            badge: "",
+                            description: "Topped and filled with milk chocolate",
+                            available: true
+                        },
+                        {
+                            name: "Red Velvet",
+                            price: 89,
+                            description: "Topped and filled with white chocolate",
+                            available: true
+                        },
+                        {
+                            name: "Double Chocolate",
+                            price: 99,
+                            description: "Topped and filled with dark chocolate",
+                            available: true
+                        },
+                        {
+                            name: "Chocolate Chip Tub",
+                            price: 249,
+                            description: "Chocolate chip cookies tub",
+                            available: true
+                        },
+                        {
+                            name: "Double Chocolate Tub",
+                            price: 279,
+                            description: "Double chocolate cookies tub",
+                            available: true
+                        }
+                    ]
+                },
+                {
+                    category: "DRINKS",
+                    subtitle: "Soft Drinks",
+                    portion: "250ml | ₹20",
+                    items: [
+                        {
+                            name: "Coca-Cola",
+                            price: 20,
+                            available: true
+                        },
+                        {
+                            name: "Diet Coke",
+                            price: 50,
+                            available: true
+                        },
+                        {
+                            name: "Pepsi",
+                            price: 20,
+                            available: true
+                        },
+                        {
+                            name: "Sprite",
+                            price: 20,
+                            available: true
+                        },
+                        {
+                            name: "Thums Up",
+                            price: 20,
+                            available: true
+                        },
+                        {
+                            name: "Heineken 0.0",
+                            price: 150,
+                            section: "Non Alcoholic Beverage",
+                            portion: "330ml | ₹150",
+                            available: true
+                        },
+                        {
+                            name: "Budweiser 0.0",
+                            price: 150,
+                            available: true
+                        },
+                        {
+                            name: "Corona Cero 0.0",
+                            price: 150,
+                            available: true
+                        }
+                    ]
+                }
+            ];
+
+            const SAMPLE_CALLS = [
+                { id: "CALL-262088", table: "1", reason: "Cutlery", timestamp: "05:27 pm" },
+                { id: "CALL-238073", table: "1", reason: "General Assistance", timestamp: "05:27 pm" }
+            ];
+
+            // Expose menuData globally for external compatibility
+            window.menuData = INITIAL_MENU_DATA;
+
+            /* ------------------------------------------------------------------
+               2. SHARED STATE & STORAGE COMPATIBILITY (m_tbl, m_cart, /api/menu)
+               ------------------------------------------------------------------ */
+            let menu = JSON.parse(JSON.stringify(INITIAL_MENU_DATA));
+            let c = JSON.parse(localStorage.getItem('m_cart') || '[]');
+            let t = localStorage.getItem('m_tbl') || null;
+            let ordersStore = JSON.parse(localStorage.getItem('mm_orders_store') || '[]');
+            let callsStore = JSON.parse(localStorage.getItem('mm_calls_store') || 'null') || JSON.parse(JSON.stringify(SAMPLE_CALLS));
+
+            let activeCategory = 'ALL';
+            let activeAvailFilter = 'all';
+            let searchTerm = '';
+
+            let toastTimer = null;
+            function showToast(msg, type = 'success') {
+                const el = document.getElementById('royal-toast');
+                const icon = document.getElementById('royal-toast-icon');
+                const txt = document.getElementById('royal-toast-text');
+                txt.textContent = msg;
+                icon.className = type === 'error'
+                    ? 'fa-solid fa-circle-exclamation text-red-400 shrink-0'
+                    : 'fa-solid fa-circle-check text-amber-400 shrink-0';
+                el.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
+                el.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    el.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
+                    el.classList.remove('opacity-100', 'translate-y-0');
+                }, 2800);
+            }
+
+            function esc(v) {
+                return String(v || '').replace(/[&<>\"]/g, x => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;'
+                }[x]));
+            }
+
+            function formatRupee(n) {
+                return '₹' + Number(n || 0).toLocaleString('en-IN');
+            }
+
+            function persistMenuLocal() {
+                window.menuData = menu;
+                try {
+                    localStorage.setItem('mm_menu_data', JSON.stringify(menu));
+                } catch (_) {
+                    // Ignore storage quota issues
+                }
+            }
+
+            /* ------------------------------------------------------------------
+               3. TABLE SELECTION & APP.JS COMPATIBILITY
+               ------------------------------------------------------------------ */
+            function setupBtns() {
+                const cont = document.getElementById('table-buttons');
+                if (!cont) return;
+                let h = '';
+                for (let i = 1; i <= 6; i++) {
+                    const active = String(t) === String(i);
+                    h += `<button type="button" onclick="window.setTbl(${i})" class="py-3 rounded-xl border font-bold text-sm transition cursor-pointer ${
+                        active ? 'bg-[#5e1720] text-amber-200 border-amber-400 shadow-md' : 'bg-white text-stone-800 border-stone-200 hover:border-amber-400'
+                    }">Table ${i}</button>`;
+                }
+                const isPickup = t === 'Pickup / Self-Service' || t === 'Pickup';
+                h += `<button type="button" onclick="window.setTbl('Pickup / Self-Service')" class="col-span-3 py-3 rounded-xl border font-bold text-xs sm:text-sm transition cursor-pointer ${
+                    isPickup ? 'bg-[#5e1720] text-amber-200 border-amber-400 shadow-md' : 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100/70'
+                }">🛍️ Pickup / Self-Service</button>`;
+                cont.innerHTML = h;
+            }
+
+            window.setTbl = function (n) {
+                t = n;
+                localStorage.setItem('m_tbl', n);
+                updTbl();
+                setupBtns();
+                setTimeout(() => window.closeTbl(), 220);
+            };
+
+            function updTbl() {
+                const e = document.getElementById('current-table-text');
+                const drawerTbl = document.getElementById('cart-drawer-table');
+                let displayText = 'Table: --';
+                if (t === 'Pickup / Self-Service' || t === 'Pickup') {
+                    displayText = 'Pickup / Self-Service';
+                } else if (t) {
+                    displayText = `Table #${t}`;
+                }
+                if (e) e.textContent = displayText;
+                if (drawerTbl) drawerTbl.textContent = displayText;
+            }
+
+            window.openTbl = function () {
+                setupBtns();
+                document.getElementById('table-modal')?.classList.remove('hidden');
+            };
+            window.openTableModal = window.openTbl;
+
+            window.closeTbl = function () {
+                if (!t) {
+                    showToast('Please select a table or Pickup first!', 'error');
+                    return;
+                }
+                document.getElementById('table-modal')?.classList.add('hidden');
+            };
+            window.closeTableModal = window.closeTbl;
+
+            /* ------------------------------------------------------------------
+               6. CUSTOMER QR MENU RENDERING & CART LOGIC
+               ------------------------------------------------------------------ */
+            function renderCategoryTabs() {
+                const cont = document.getElementById('category-tabs');
+                if (!cont) return;
+                const tabs = ['ALL', ...menu.map(cObj => cObj.category)];
+                cont.innerHTML = tabs.map(cat => {
+                    const isAct = activeCategory === cat;
+                    return `<button type="button" onclick="window.selectMenuCategory('${esc(cat)}')" class="cat-pill ${isAct ? 'active' : ''} px-3.5 py-2 rounded-full text-xs font-bold tracking-wide cursor-pointer">${esc(cat === 'ALL' ? 'All Menu' : cat)}</button>`;
+                }).join('');
+            }
+
+            window.selectMenuCategory = function (cat) {
+                activeCategory = cat;
+                renderCategoryTabs();
+                renderCustomerMenu();
+            };
+
+            window.setAvailFilter = function (mode) {
+                activeAvailFilter = mode;
+                document.querySelectorAll('.filter-chip').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.avail === mode);
+                });
+                renderCustomerMenu();
+            };
+
+            window.handleSearchInput = function () {
+                const inp = document.getElementById('menu-search');
+                searchTerm = (inp?.value || '').trim().toLowerCase();
+                document.getElementById('clear-search-btn')?.classList.toggle('hidden', !searchTerm);
+                renderCustomerMenu();
+            };
+
+            window.clearMenuSearch = function () {
+                const inp = document.getElementById('menu-search');
+                if (inp) inp.value = '';
+                searchTerm = '';
+                document.getElementById('clear-search-btn')?.classList.add('hidden');
+                renderCustomerMenu();
+            };
+
+            window.resetMenuFilters = function () {
+                activeCategory = 'ALL';
+                activeAvailFilter = 'all';
+                window.clearMenuSearch();
+                document.querySelectorAll('.filter-chip').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.avail === 'all');
+                });
+                renderCategoryTabs();
+                renderCustomerMenu();
+            };
+
+            window.addDishToCart = function (name, price) {
+                const idx = c.findIndex(x => x.name === name);
+                if (idx !== -1) {
+                    c[idx].qty += 1;
+                } else {
+                    c.push({ name, price: Number(price), qty: 1 });
+                }
+                save();
+                renderCustomerMenu();
+                showToast(`Added ${name}`, 'success');
+            };
+
+            window.upd = function (n, d) {
+                const i = c.findIndex(x => x.name === n);
+                if (i !== -1) {
+                    c[i].qty += d;
+                    if (c[i].qty <= 0) c.splice(i, 1);
+                }
+                save();
+                renderCustomerMenu();
+            };
+
+            function save() {
+                localStorage.setItem('m_cart', JSON.stringify(c));
+                updCart();
+            }
+
+            function updCart() {
+                const tQty = c.reduce((s, x) => s + x.qty, 0);
+                const sub = c.reduce((s, x) => s + (x.price * x.qty), 0);
+                const tax = 0;
+                const g = sub;
+
+                const badge = document.getElementById('cart-count-badge');
+                const barTot = document.getElementById('cart-bar-total');
+                const cartBar = document.getElementById('cart-bar');
+                const waiterWrap = document.getElementById('waiter-fab-wrap');
+
+                if (badge) badge.textContent = tQty;
+                if (barTot) barTot.textContent = formatRupee(g);
+                if (cartBar) cartBar.classList.toggle('translate-y-full', tQty === 0);
+                if (waiterWrap) {
+                    waiterWrap.classList.toggle('bottom-24', tQty > 0);
+                    waiterWrap.classList.toggle('bottom-6', tQty === 0);
+                }
+
+                const subEl = document.getElementById('cart-subtotal');
+                const taxEl = document.getElementById('cart-tax');
+                const grandEl = document.getElementById('cart-grand-total');
+                if (subEl) subEl.textContent = formatRupee(sub);
+                if (taxEl) taxEl.textContent = formatRupee(tax);
+                if (grandEl) grandEl.textContent = formatRupee(g);
+
+                const cont = document.getElementById('cart-items-container');
+                if (!cont) return;
+
+                if (c.length === 0) {
+                    cont.innerHTML = `<div class="text-center py-12 space-y-2"><i class="fa-solid fa-basket-shopping text-3xl text-stone-300"></i><p class="text-sm font-semibold text-stone-500">Your order cart is empty</p></div>`;
+                    return;
+                }
+
+                cont.innerHTML = c.map(item => {
+                    const safeName = item.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    return `
+                        <div class="flex justify-between items-center gap-3 bg-white p-3 rounded-2xl border border-stone-200/80 shadow-sm">
+                            <div class="min-w-0">
+                                <p class="font-serif font-bold text-sm text-stone-900 truncate">${esc(item.name)}</p>
+                                <p class="text-xs text-stone-500 tabular-nums">${formatRupee(item.price)} × ${item.qty} = <strong class="text-stone-800">${formatRupee(item.price * item.qty)}</strong></p>
+                            </div>
+                            <div class="royal-stepper inline-flex items-center shrink-0">
+                                <button type="button" onclick="window.upd('${safeName}',-1)" class="w-8 h-8 flex items-center justify-center hover:bg-white/10 transition cursor-pointer">
+                                    <i class="fa-solid fa-minus text-[10px]"></i>
+                                </button>
+                                <span class="px-2 text-xs font-extrabold tabular-nums">${item.qty}</span>
+                                <button type="button" onclick="window.upd('${safeName}',1)" class="w-8 h-8 flex items-center justify-center hover:bg-white/10 transition cursor-pointer">
+                                    <i class="fa-solid fa-plus text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            window.toggleCartDrawer = function () {
+                updTbl();
+                updCart();
+                document.getElementById('cart-drawer')?.classList.toggle('hidden');
+            };
+
+            function renderCustomerMenu() {
+                const container = document.getElementById('customer-menu-container');
+                const emptyEl = document.getElementById('customer-menu-empty');
+                if (!container) return;
+
+                let visibleCount = 0;
+
+                const html = menu
+                    .filter(catObj => activeCategory === 'ALL' || catObj.category === activeCategory)
+                    .map(catObj => {
+                        const items = (catObj.items || []).filter(item => {
+                            const isAvail = item.available !== false;
+                            if (activeAvailFilter === 'available' && !isAvail) return false;
+                            if (activeAvailFilter === 'featured' && !item.badge && !item.section && !item.portion) return false;
+                            if (searchTerm) {
+                                const hay = `${item.name} ${item.description || ''} ${item.section || ''} ${catObj.category}`.toLowerCase();
+                                if (!hay.includes(searchTerm)) return false;
+                            }
+                            return true;
+                        });
+
+                        if (items.length === 0) return '';
+                        visibleCount += items.length;
+
+                        const itemsHtml = items.map(item => {
+                            const isAvail = item.available !== false;
+                            const cartEntry = c.find(x => x.name === item.name);
+                            const qty = cartEntry ? cartEntry.qty : 0;
+                            const safeName = item.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                            const badgeHtml = item.badge
+                                ? `<span class="royal-badge">${esc(item.badge)}</span>`
+                                : '';
+                            const sectionMeta = (item.section || item.portion)
+                                ? `<div class="text-[11px] font-bold uppercase tracking-wider text-amber-800/80 mb-1 flex flex-wrap items-center gap-2">
+                                     ${item.section ? `<span>${esc(item.section)}</span>` : ''}
+                                     ${item.section && item.portion ? `<span>•</span>` : ''}
+                                     ${item.portion ? `<span>${esc(item.portion)}</span>` : ''}
+                                   </div>`
+                                : '';
+                            const imgHtml = item.image
+                                ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" onerror="this.style.display='none'" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-amber-900/15 shrink-0">`
+                                : '';
+
+                            return `
+                                <article class="royal-dish-item p-4 flex flex-col justify-between gap-3 ${!isAvail ? 'unavailable' : ''}">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div class="space-y-1 min-w-0 flex-1">
+                                            <div class="flex items-center gap-1.5 flex-wrap">
+                                                <span class="veg-mark" title="Vegetarian"><span></span></span>
+                                                ${badgeHtml}
+                                                ${!isAvail ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-red-100 text-red-700">Sold Out</span>` : ''}
+                                            </div>
+                                            ${sectionMeta}
+                                            <h4 class="font-serif font-bold text-base sm:text-lg text-stone-900 leading-snug">${esc(item.name)}</h4>
+                                            ${item.description ? `<p class="text-xs text-stone-600 leading-relaxed">${esc(item.description)}</p>` : ''}
+                                        </div>
+                                        ${imgHtml}
+                                    </div>
+
+                                    <div class="pt-2.5 border-t border-stone-200/70 flex items-center justify-between gap-2">
+                                        <span class="font-extrabold text-base sm:text-lg text-[#9e2228] tabular-nums">${formatRupee(item.price)}</span>
+
+                                        ${!isAvail ? `
+                                            <span class="text-xs font-bold text-stone-400 uppercase tracking-wider">Unavailable</span>
+                                        ` : qty === 0 ? `
+                                            <button type="button" onclick="window.addDishToCart('${safeName}', ${Number(item.price)})" class="btn-royal-add px-4 py-2 text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer">
+                                                <span>Add</span>
+                                                <i class="fa-solid fa-plus text-[10px]"></i>
+                                            </button>
+                                        ` : `
+                                            <div class="royal-stepper inline-flex items-center">
+                                                <button type="button" onclick="window.upd('${safeName}',-1)" class="w-8 h-8 flex items-center justify-center hover:bg-white/10 transition cursor-pointer">
+                                                    <i class="fa-solid fa-minus text-[10px]"></i>
+                                                </button>
+                                                <span class="px-2.5 text-xs font-extrabold tabular-nums">${qty}</span>
+                                                <button type="button" onclick="window.upd('${safeName}',1)" class="w-8 h-8 flex items-center justify-center hover:bg-white/10 transition cursor-pointer">
+                                                    <i class="fa-solid fa-plus text-[10px]"></i>
+                                                </button>
+                                            </div>
+                                        `}
+                                    </div>
+                                </article>
+                            `;
+                        }).join('');
+
+                        return `
+                            <section class="royal-paper-card p-4 sm:p-6 md:p-7">
+                                <div class="mb-4 pb-2 border-b border-amber-900/10 flex flex-wrap items-baseline justify-between gap-2">
+                                    <div>
+                                        <h3 class="royal-section-title font-serif font-bold text-lg sm:text-2xl">${esc(catObj.category)}</h3>
+                                        ${catObj.subtitle ? `<p class="text-xs sm:text-sm font-semibold text-stone-600 mt-1">${esc(catObj.subtitle)}</p>` : ''}
+                                    </div>
+                                    ${catObj.portion ? `<span class="text-xs font-bold text-[#5e1720] bg-amber-100/80 px-3 py-1 rounded-full border border-amber-300/60">${esc(catObj.portion)}</span>` : ''}
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+                                    ${itemsHtml}
+                                </div>
+                            </section>
+                        `;
+                    })
+                    .join('');
+
+                container.innerHTML = html;
+                if (emptyEl) emptyEl.classList.toggle('hidden', visibleCount > 0);
+            }
+
+            /* ------------------------------------------------------------------
+               7. CALL WAITER & ORDER SUBMISSION (/api/calls & /order)
+               ------------------------------------------------------------------ */
+            window.openCallModal = function () {
+                const tbl = localStorage.getItem('m_tbl') || t;
+                if (!tbl) {
+                    showToast('Please select your table first!', 'error');
+                    window.openTbl();
+                    return;
+                }
+                const label = String(tbl).toLowerCase().includes('pickup') ? tbl : 'Table #' + tbl;
+                document.getElementById('call-modal-table').textContent = label;
+                document.getElementById('call-modal').classList.remove('hidden');
+            };
+
+            window.closeCallModal = function () {
+                document.getElementById('call-modal').classList.add('hidden');
+            };
+
+            window.submitCall = async function (reason) {
+                const tbl = localStorage.getItem('m_tbl') || t;
+                if (!tbl) {
+                    showToast('Table not selected', 'error');
+                    return;
+                }
+                const callRecord = {
+                    id: 'CALL-' + Math.floor(100000 + Math.random() * 900000),
+                    table: String(tbl),
+                    reason,
+                    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }).toLowerCase()
+                };
+                callsStore.unshift(callRecord);
+                localStorage.setItem('mm_calls_store', JSON.stringify(callsStore));
+
+                try {
+                    await fetch('/api/calls', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ table: tbl, reason })
+                    });
+                } catch (_) {
+                    // Graceful standalone preview fallback
+                }
+
+                window.closeCallModal();
+                const label = String(tbl).toLowerCase().includes('pickup') ? tbl : 'Table #' + tbl;
+                showToast(`Waiter called for ${label} (${reason})!`, 'success');
+            };
+
+            window.placeOrder = async function (type) {
+                if (!t) {
+                    showToast('Please select a table number first!', 'error');
+                    window.openTbl();
+                    return;
+                }
+                if (c.length === 0) {
+                    showToast('Your cart is empty!', 'error');
+                    return;
+                }
+
+                const name = document.getElementById('cust-name')?.value.trim();
+                const phone = document.getElementById('cust-phone')?.value.trim();
+                const notes = document.getElementById('cust-notes')?.value.trim() || '';
+
+                if (!name) {
+                    showToast('Please enter your name to place the order.', 'error');
+                    document.getElementById('cust-name')?.focus();
+                    return;
+                }
+                if (!phone || phone.length < 10) {
+                    showToast('Please enter a valid 10-digit phone number.', 'error');
+                    document.getElementById('cust-phone')?.focus();
+                    return;
+                }
+
+                const sub = c.reduce((s, x) => s + (x.price * x.qty), 0);
+                const tax = 0;
+                const total = sub;
+
+                const orderData = {
+                    id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
+                    table: String(t),
+                    customerName: name,
+                    customerPhone: phone,
+                    notes,
+                    items: c.map(x => ({ ...x })),
+                    subtotal: sub,
+                    tax,
+                    total,
+                    status: 'Pending',
+                    timestamp: new Date().toLocaleString()
+                };
+
+                if (type === 'whatsapp') {
+                    const isPickup = String(t).toLowerCase().includes('pickup') || String(t).toLowerCase().includes('self');
+                    let msg = `*🍕 New Order - Mama Mia Artisan Kitchen*%0A`;
+                    msg += isPickup ? `🛍️ *Order Type:* Pickup / Self-Service%0A` : `📍 *Table:* #${t}%0A`;
+                    msg += `👤 *Customer:* ${encodeURIComponent(name)} (${encodeURIComponent(phone)})%0A`;
+                    if (notes) msg += `📝 *Notes:* ${encodeURIComponent(notes)}%0A`;
+                    msg += `-------------------%0A`;
+                    c.forEach(i => {
+                        msg += `• ${encodeURIComponent(i.name)} x${i.qty} = ₹${i.price * i.qty}%0A`;
+                    });
+                    msg += `-------------------%0A`;
+                    msg += `*Grand Total:* ₹${total}%0A`;
+                    msg += `_Sent via QR Ordering_`;
+                    window.open(`https://wa.me/918799106267?text=${msg}`, '_blank', 'noopener,noreferrer');
+                    return;
+                }
+
+                ordersStore.unshift(orderData);
+                localStorage.setItem('mm_orders_store', JSON.stringify(ordersStore));
+
+                let createdOrderId = orderData.id;
+                try {
+                    const res = await fetch('/order', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(orderData)
+                    });
+                    if (res.ok) {
+                        const result = await res.json();
+                        if (result.order?.id) createdOrderId = result.order.id;
+                    }
+                } catch (_) {
+                    // Graceful standalone preview fallback
+                }
+
+                window.toggleCartDrawer();
+                const modal = document.getElementById('success-modal');
+                const msgEl = document.getElementById('success-message');
+                const idEl = document.getElementById('success-order-id');
+                const isPickup = String(t).toLowerCase().includes('pickup') || String(t).toLowerCase().includes('self');
+                if (msgEl) {
+                    msgEl.textContent = isPickup
+                        ? 'Order sent for Pickup / Self-Service!'
+                        : `Order sent for Table #${t}!`;
+                }
+                if (idEl) idEl.textContent = `Order ID: #${createdOrderId}`;
+                if (modal) modal.classList.remove('hidden');
+
+                c = [];
+                localStorage.removeItem('m_cart');
+                updCart();
+                renderCustomerMenu();
+            };
+
+            window.closeSuccessModal = function () {
+                document.getElementById('success-modal')?.classList.add('hidden');
+            };
+
+            async function loadLiveMenu() {
+                try {
+                    const r = await fetch('/api/menu', { cache: 'no-store' });
+                    if (r.ok) {
+                        const data = await r.json();
+                        if (Array.isArray(data) && data.length) {
+                            menu = data;
+                            persistMenuLocal();
+                            renderCategoryTabs();
+                            renderCustomerMenu();
+                        }
+                    }
+                } catch (_) {
+                    // Graceful standalone preview fallback using INITIAL_MENU_DATA
+                }
+            }
+
+            /* ------------------------------------------------------------------
+               4. INITIALIZATION
+               ------------------------------------------------------------------ */
+            document.addEventListener('DOMContentLoaded', () => {
+                const p = new URLSearchParams(window.location.search).get('table');
+                if (p && p >= 1 && p <= 6) {
+                    t = p;
+                    localStorage.setItem('m_tbl', t);
+                }
+
+                updTbl();
+                setupBtns();
+                renderCategoryTabs();
+                renderCustomerMenu();
+                updCart();
+                loadLiveMenu();
+
+                if (!t) {
+                    window.openTbl();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
