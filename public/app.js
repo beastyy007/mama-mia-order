@@ -86,7 +86,7 @@ window.placeOrder = async function(type) {
 
     if (type === 'whatsapp') {
         const isPickup = String(t).toLowerCase().includes('pickup') || String(t).toLowerCase().includes('self');
-        let msg = `*🍕 New Order - brew 11:11 Artisan Kitchen*%0A`;
+        let msg = `*🍕 New Order - Mama Mia Artisan Kitchen*%0A`;
         if (isPickup) {
             msg += `🛍️ *Order Type:* Pickup / Self-Service%0A`;
         } else {
