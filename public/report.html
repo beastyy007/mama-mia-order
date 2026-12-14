@@ -1,17 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monthly Report | brew 11:11</title><script src="https://cdn.tailwindcss.com"></script></head>
-<style>
-  :root { --fresh-sage: #6f9279; --fresh-sage-dark: #496653; --fresh-beige: #f6f5ef; --fresh-border: #d7dfd4; --fresh-ink: #29332e; }
-  body { background: linear-gradient(180deg, #ffffff 0%, var(--fresh-beige) 100%) !important; color: var(--fresh-ink) !important; }
-  header h1, h2 { color: var(--fresh-ink); }
-  header p, #message, .text-stone-500 { color: #66736b !important; }
-  .bg-stone-800 { background-color: var(--fresh-ink) !important; }
-  .bg-emerald-700 { background-color: var(--fresh-sage-dark) !important; }
-  section, .bg-white { background-color: #ffffff !important; border: 1px solid var(--fresh-border); }
-  .shadow { box-shadow: 0 8px 24px rgba(38, 51, 45, 0.08) !important; }
-  .border-b { border-color: var(--fresh-border) !important; }
-  input { border-color: var(--fresh-border) !important; background-color: #ffffff; color: var(--fresh-ink); }
-</style>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monthly Report | Mama Mia</title><script src="https://cdn.tailwindcss.com"></script></head>
 <body class="min-h-screen bg-stone-100 text-stone-900"><main class="mx-auto max-w-6xl p-4 md:p-8"><header class="mb-6 flex flex-wrap items-center justify-between gap-3"><div><h1 class="text-3xl font-bold">Monthly Sales Report</h1><p class="text-sm text-stone-500">Review monthly orders and download a PDF report.</p></div><div class="flex gap-2"><a href="/kds.html" class="rounded-lg bg-stone-800 px-4 py-2 text-sm font-bold text-white">Back to KDS</a><button onclick="downloadPdf()" class="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-bold text-white">Download PDF</button></div></header><section class="mb-6 flex flex-wrap items-end gap-3 rounded-xl bg-white p-4 shadow"><label class="text-sm font-semibold">Select month<input id="month" type="month" class="mt-1 block rounded-lg border p-2" onchange="loadReport()"></label><span id="message" class="text-sm text-stone-500"></span></section><section id="summary" class="mb-6 grid grid-cols-2 gap-3 md:grid-cols-5"></section><section class="rounded-xl bg-white p-4 shadow"><h2 class="mb-3 text-xl font-bold">Item sales</h2><div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead><tr class="border-b"><th class="p-2">Item</th><th class="p-2">Quantity</th><th class="p-2">Revenue</th></tr></thead><tbody id="items"></tbody></table></div></section></main><script>
 let report;
 const monthInput=document.getElementById('month');
