@@ -191,4 +191,4 @@ app.get('/api/reports/monthly', async (req, res) => {
   });
 });
 
-app.listen(PORT, () => { console.log('brew 11:11 server running on http://localhost:' + PORT); });
+app.listen(PORT, () => { console.log('Mama Mia server running on http://localhost:' + PORT); });
