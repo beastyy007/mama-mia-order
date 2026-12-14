@@ -2,25 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>KDS | brew 11:11 Artisan Kitchen</title>
-    <style>
-        :root { --fresh-dark: #26332d; --fresh-sage: #6f9279; --fresh-light: #f6f5ef; --fresh-beige: #e9e8dc; }
-        body { background-color: var(--fresh-dark) !important; color: var(--fresh-light) !important; }
-        .bg-stone-950 { background-color: #1d2722 !important; }
-        .bg-stone-900, .bg-stone-800 { background-color: #2f3d35 !important; }
-        .bg-stone-700 { background-color: #43564a !important; }
-        .border-stone-800, .border-stone-700, .border-stone-600 { border-color: #506558 !important; }
-        .text-amber-500, .text-amber-400 { color: #b7ceb5 !important; }
-        .bg-amber-600, .bg-amber-500 { background-color: #6f9279 !important; }
-        .hover\\:bg-amber-500:hover, .hover\\:bg-amber-400:hover { background-color: #88a98d !important; }
-        .text-stone-100, .text-white { color: #f6f5ef !important; }
-        .text-stone-300, .text-stone-400 { color: #c5d0c8 !important; }
-        .text-stone-500 { color: #aab9ae !important; }
-        input, select, textarea { color: #f6f5ef !important; }
-        input::placeholder { color: #aab9ae !important; }
-        .bg-teal-600 { background-color: #6f9279 !important; }
-        .hover\\:bg-teal-500:hover { background-color: #88a98d !important; }
-    </style>
+    <title>KDS | Mama Mia Artisan Kitchen</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
@@ -59,7 +41,7 @@
     <header class="mb-5 border-b border-stone-800 pb-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h1 class="text-2xl font-bold font-serif text-amber-500">brew 11:11 Kitchen Display System (KDS)</h1>
+                <h1 class="text-2xl font-bold font-serif text-amber-500">Mama Mia Kitchen Display System (KDS)</h1>
                 <p class="text-xs text-stone-400">Live incoming orders from tables</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -328,7 +310,7 @@
             const gstRate = Number(gstRates[id] ?? 0);
             const gstAmount = subtotal * gstRate / 100;
             const billTotal = subtotal + gstAmount;
-            billWindow.document.write(`<!doctype html><html><head><title>E-bill ${safe(order.id)}</title><style>body{font-family:Arial,sans-serif;color:#222;max-width:760px;margin:32px auto;padding:0 24px}h1{margin:0;color:#b45309;font-size:28px}.muted{color:#666;font-size:13px}.header{display:flex;justify-content:space-between;border-bottom:2px solid #b45309;padding-bottom:16px}.details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:10px 8px;border-bottom:1px solid #ddd;text-align:left}th{background:#fef3c7}.number{text-align:right}.summary{text-align:right;margin-top:20px;line-height:1.8}.total{font-size:20px;font-weight:bold;text-align:right;margin-top:8px;border-top:2px solid #222;padding-top:12px}.thanks{text-align:center;margin-top:48px;color:#666}@media print{body{margin:0 auto}.no-print{display:none}}</style></head><body><div class="header"><div><h1>brew 11:11 Artisan Kitchen</h1><div class="muted">E-bill / Payment Receipt</div></div><div style="text-align:right"><b>${safe(order.id)}</b><br><span class="muted">${safe(new Date().toLocaleString('en-IN'))}</span></div></div><div class="details"><div><b>Customer:</b> ${safe(order.customerName || 'Guest')}</div><div><b>Table:</b> ${safe(order.table)}</div><div><b>Phone:</b> ${safe(order.customerPhone || '-')}</div><div><b>Status:</b> Completed</div></div><table><thead><tr><th>Item</th><th class="number">Qty</th><th class="number">Price</th><th class="number">Amount</th></tr></thead><tbody>${itemRows}</tbody></table><div class="summary"><div>Subtotal: ₹${subtotal.toFixed(2)}</div><div>GST (${gstRate}%): ₹${gstAmount.toFixed(2)}</div></div><div class="total">Grand Total: ₹${billTotal.toFixed(2)}</div><p class="thanks">Thank you for dining with us!</p><button class="no-print" onclick="window.print()">Print / Save as PDF</button><script>window.onload=()=>setTimeout(()=>window.print(),300);<\/script></body></html>`);
+            billWindow.document.write(`<!doctype html><html><head><title>E-bill ${safe(order.id)}</title><style>body{font-family:Arial,sans-serif;color:#222;max-width:760px;margin:32px auto;padding:0 24px}h1{margin:0;color:#b45309;font-size:28px}.muted{color:#666;font-size:13px}.header{display:flex;justify-content:space-between;border-bottom:2px solid #b45309;padding-bottom:16px}.details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:10px 8px;border-bottom:1px solid #ddd;text-align:left}th{background:#fef3c7}.number{text-align:right}.summary{text-align:right;margin-top:20px;line-height:1.8}.total{font-size:20px;font-weight:bold;text-align:right;margin-top:8px;border-top:2px solid #222;padding-top:12px}.thanks{text-align:center;margin-top:48px;color:#666}@media print{body{margin:0 auto}.no-print{display:none}}</style></head><body><div class="header"><div><h1>Mama Mia Artisan Kitchen</h1><div class="muted">E-bill / Payment Receipt</div></div><div style="text-align:right"><b>${safe(order.id)}</b><br><span class="muted">${safe(new Date().toLocaleString('en-IN'))}</span></div></div><div class="details"><div><b>Customer:</b> ${safe(order.customerName || 'Guest')}</div><div><b>Table:</b> ${safe(order.table)}</div><div><b>Phone:</b> ${safe(order.customerPhone || '-')}</div><div><b>Status:</b> Completed</div></div><table><thead><tr><th>Item</th><th class="number">Qty</th><th class="number">Price</th><th class="number">Amount</th></tr></thead><tbody>${itemRows}</tbody></table><div class="summary"><div>Subtotal: ₹${subtotal.toFixed(2)}</div><div>GST (${gstRate}%): ₹${gstAmount.toFixed(2)}</div></div><div class="total">Grand Total: ₹${billTotal.toFixed(2)}</div><p class="thanks">Thank you for dining with us!</p><button class="no-print" onclick="window.print()">Print / Save as PDF</button><script>window.onload=()=>setTimeout(()=>window.print(),300);<\/script></body></html>`);
             billWindow.document.close();
         }
         async function notifyReady(id) {
@@ -353,7 +335,7 @@
                     const customerName = order.customerName || 'Customer';
                     const itemsList = selected.map(item => `• ${item.name} x${item.qty}`).join('\n');
                     
-                    const rawMessage = `*🍕 Items Ready - brew 11:11 Artisan Kitchen*\n\n` +
+                    const rawMessage = `*🍕 Items Ready - Mama Mia Artisan Kitchen*\n\n` +
                         `Hi *${customerName}*, these items from your order for *Table #${order.table}* are ready:\n\n` +
                         `${itemsList}\n\n` +
                         `Please collect them from the counter. Thank you!`;
@@ -387,7 +369,7 @@
             // Send WhatsApp notification for checked items
             if (order.customerPhone) {
                 const phone = order.customerPhone.replace(/[^0-9]/g, '');
-                let msg = `*🍕 Item(s) Ready - brew 11:11 Artisan Kitchen*%0A%0A`;
+                let msg = `*🍕 Item(s) Ready - Mama Mia Artisan Kitchen*%0A%0A`;
                 msg += `Hi *${order.customerName || 'Customer'}*, good news! The following item(s) from your order for *Table #${order.table}* are now ready at the counter:%0A%0A`;
                 readyItems.forEach(i => {
                     msg += `• ${i.name} x${i.qty}%0A`;
