@@ -3,21 +3,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-    <title>brew 11:11 Artisan Kitchen | QR Ordering</title>
+    <title>Mama Mia Artisan Kitchen | QR Ordering</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* BREW 11:11 Menu-Matched Overrides (Matcha Green, Warm Cream & Espresso) */
-        .bg-amber-400, .bg-amber-500, .bg-amber-600 { background-color: var(--primary) !important; }
-        .text-amber-300, .text-amber-400, .text-amber-500, .text-amber-600 { color: var(--accent-gold) !important; }
-        .border-amber-900\/15, .border-amber-900\/20 { border-color: rgba(76, 107, 52, 0.22) !important; }
-        .bg-stone-950, .bg-stone-900 { background-color: var(--espresso-dark) !important; }
-        .text-stone-950, .text-stone-900 { color: var(--text) !important; }
-        .text-stone-600, .text-stone-700 { color: var(--text-muted) !important; }
-        .bg-emerald-600 { background-color: var(--primary) !important; }
-        .hover\:bg-emerald-500:hover { background-color: var(--primary-dark) !important; }
-    </style>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <!-- Luxury Editorial Serif & Modern Geometric Sans Fonts -->
@@ -27,38 +16,24 @@
 
     <style>
         /* ==========================================================================
-           brew 11:11 ARTISAN KITCHEN - CEREMONIAL MATCHA, WARM CREAM & GOLDEN HOUR
+           MAMA MIA ARTISAN KITCHEN - ROYAL BURGUNDY, ANTIQUE GOLD & PARCHMENT
            ========================================================================== */
         :root {
-            /* Menu-Inspired Core Palette */
-            --primary: #4c6b34;         /* Ceremonial Matcha Green */
-            --primary-dark: #344b23;    /* Deep Leaf Matcha */
-            --accent-gold: #c98a36;     /* Golden Hour Amber */
-            --espresso-dark: #231710;   /* Roasted Coffee / Dark Cacao */
-            --espresso-mid: #3c271b;    /* Warm Espresso Brown */
-            --text: #2a1e16;            /* Deep Cacao Ink */
-            --text-muted: #675446;      /* Toasted Oat / Warm Taupe */
-
-            --white: #fffdf9;           /* Creamy Foam White */
-            --bg: #fdf6eb;              /* Menu Warm Cream / Parchment */
-            --bg-light: #f3e6d0;        /* Toasted Oatmeal / Sand */
-
-            /* Mapped Semantic Variables */
-            --royal-obsidian: #231710;
-            --royal-burgundy-dark: #344b23;
-            --royal-burgundy: #4c6b34;
-            --royal-crimson: #344b23;
-            --royal-gold: #c98a36;
-            --royal-gold-bright: #f4d59e;
-            --royal-gold-muted: rgba(76, 107, 52, 0.25);
+            --royal-obsidian: #120b09;
+            --royal-burgundy-dark: #2c0e12;
+            --royal-burgundy: #5e1720;
+            --royal-crimson: #9e2228;
+            --royal-gold: #d89b3c;
+            --royal-gold-bright: #f4d084;
+            --royal-gold-muted: rgba(216, 155, 60, 0.28);
             --parchment-ivory: #fffdf9;
-            --parchment-cream: #fdf6eb;
-            --parchment-sand: #f3e6d0;
-            --ink-espresso: #2a1e16;
-            --ink-umber: #675446;
-            --glass-surface: rgba(255, 253, 249, 0.9);
-            --shadow-royal: 0 20px 48px -14px rgba(35, 23, 16, 0.22);
-            --shadow-card: 0 10px 28px -8px rgba(42, 30, 22, 0.09);
+            --parchment-cream: #faf4e8;
+            --parchment-sand: #f1e5d1;
+            --ink-espresso: #1e1511;
+            --ink-umber: #685649;
+            --glass-surface: rgba(255, 252, 246, 0.82);
+            --shadow-royal: 0 20px 48px -14px rgba(34, 9, 13, 0.22);
+            --shadow-card: 0 10px 28px -8px rgba(48, 22, 12, 0.09);
             --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -70,33 +45,33 @@
         html {
             font-size: 16px;
             scroll-behavior: smooth;
-            background-color: var(--espresso-dark);
+            background-color: var(--royal-obsidian);
         }
 
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--text);
+            color: var(--ink-espresso);
             margin: 0;
             min-height: 100dvh;
             overflow-x: hidden;
             background:
-                radial-gradient(circle at 6% 0%, rgba(76, 107, 52, 0.14) 0%, transparent 34rem),
-                radial-gradient(circle at 95% 12%, rgba(201, 138, 54, 0.14) 0%, transparent 32rem),
-                linear-gradient(180deg, var(--white) 0%, var(--bg) 52%, var(--bg-light) 100%);
+                radial-gradient(circle at 6% 0%, rgba(216, 155, 60, 0.18) 0%, transparent 34rem),
+                radial-gradient(circle at 95% 12%, rgba(158, 34, 40, 0.09) 0%, transparent 32rem),
+                linear-gradient(180deg, var(--parchment-ivory) 0%, var(--parchment-cream) 52%, var(--parchment-sand) 100%);
             position: relative;
         }
 
-        /* Subtle Matcha & Oatmeal Linen Texture */
+        /* Subtle Royal Damask / Linen Grain Texture */
         body::before {
             content: '';
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 0;
-            opacity: 0.32;
+            opacity: 0.34;
             background-image:
-                radial-gradient(rgba(76, 107, 52, 0.32) 0.55px, transparent 0.55px),
-                radial-gradient(rgba(201, 138, 54, 0.28) 0.55px, transparent 0.55px);
+                radial-gradient(rgba(94, 23, 32, 0.35) 0.55px, transparent 0.55px),
+                radial-gradient(rgba(180, 124, 34, 0.28) 0.55px, transparent 0.55px);
             background-size: 22px 22px, 37px 37px;
             background-position: 0 0, 13px 17px;
             mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.25) 75%, transparent);
@@ -116,27 +91,27 @@
 
         /* Custom Scrollbars */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-light); }
-        ::-webkit-scrollbar-thumb { background: rgba(76, 107, 52, 0.42); border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+        ::-webkit-scrollbar-track { background: rgba(241, 229, 209, 0.55); }
+        ::-webkit-scrollbar-thumb { background: rgba(158, 34, 40, 0.32); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(216, 155, 60, 0.7); }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         /* ==========================================================================
-           DARK ROASTED ESPRESSO & DEEP MATCHA HEADER
+           ROYAL HEADER & VIEW SWITCHER
            ========================================================================== */
         .royal-header {
-            background: linear-gradient(125deg, #1a110b 0%, #261911 52%, #29391d 100%);
+            background: linear-gradient(125deg, rgba(16, 10, 8, 0.98) 0%, rgba(46, 13, 18, 0.97) 52%, rgba(88, 22, 29, 0.96) 100%);
             backdrop-filter: blur(18px) saturate(145%);
             -webkit-backdrop-filter: blur(18px) saturate(145%);
-            border-bottom: 1px solid rgba(201, 138, 54, 0.32);
-            box-shadow: 0 14px 38px rgba(26, 17, 11, 0.45);
+            border-bottom: 1px solid rgba(244, 208, 132, 0.28);
+            box-shadow: 0 14px 38px rgba(16, 6, 8, 0.34);
         }
 
         .royal-top-strip {
-            background: linear-gradient(90deg, rgba(26, 17, 11, 0.7), rgba(52, 75, 35, 0.55), rgba(26, 17, 11, 0.7));
-            border-bottom: 1px solid rgba(201, 138, 54, 0.22);
+            background: linear-gradient(90deg, rgba(216, 155, 60, 0.08), rgba(244, 208, 132, 0.22), rgba(216, 155, 60, 0.08));
+            border-bottom: 1px solid rgba(244, 208, 132, 0.16);
             color: var(--royal-gold-bright);
             font-size: clamp(0.58rem, 1.6vw, 0.68rem);
             letter-spacing: 0.2em;
@@ -148,21 +123,21 @@
             width: 6px;
             height: 6px;
             border-radius: 999px;
-            background: #8ab85c;
-            box-shadow: 0 0 0 0 rgba(138, 184, 92, 0.75);
+            background: #4ade80;
+            box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75);
             animation: livePulse 2s infinite;
         }
 
         @keyframes livePulse {
-            0% { box-shadow: 0 0 0 0 rgba(138, 184, 92, 0.75); }
-            70% { box-shadow: 0 0 0 7px rgba(138, 184, 92, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(138, 184, 92, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75); }
+            70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
         }
 
         .royal-crest {
-            background: radial-gradient(circle at 30% 25%, var(--bg) 0%, var(--primary) 58%, var(--espresso-dark) 100%);
-            border: 1.5px solid rgba(244, 213, 158, 0.75);
-            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+            background: radial-gradient(circle at 30% 25%, #f4d084 0%, #c98624 58%, #6e1820 100%);
+            border: 1.5px solid rgba(255, 236, 189, 0.75);
+            box-shadow: 0 6px 20px rgba(216, 155, 60, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.55);
             overflow: hidden;
         }
 
@@ -179,45 +154,45 @@
             height: clamp(6.5rem, 15vw, 10.5rem);
             border-radius: 999px;
             padding: 4px;
-            background: linear-gradient(135deg, rgba(244, 213, 158, 0.42), rgba(76, 107, 52, 0.2));
-            border: 1px solid rgba(244, 213, 158, 0.38);
-            box-shadow: 0 16px 36px rgba(26, 17, 11, 0.35);
+            background: linear-gradient(135deg, rgba(244, 208, 132, 0.45), rgba(216, 155, 60, 0.14));
+            border: 1px solid rgba(244, 208, 132, 0.34);
+            box-shadow: 0 16px 36px rgba(14, 4, 6, 0.36);
             overflow: hidden;
             backdrop-filter: blur(8px);
         }
 
         .table-badge-btn {
-            background: linear-gradient(135deg, rgba(76, 107, 52, 0.35), rgba(35, 23, 16, 0.65));
-            border: 1px solid rgba(201, 138, 54, 0.52);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+            border: 1px solid rgba(244, 208, 132, 0.48);
             backdrop-filter: blur(10px);
             transition: all 0.25s var(--ease-royal);
         }
         .table-badge-btn:hover {
-            background: rgba(76, 107, 52, 0.55);
+            background: rgba(216, 155, 60, 0.22);
             border-color: var(--royal-gold-bright);
             transform: translateY(-1px);
         }
 
         /* ==========================================================================
-           MATCHA & GOLDEN HOUR HERO BANNER
+           ROYAL EDITORIAL HERO BANNER
            ========================================================================== */
         .royal-hero {
             position: relative;
             overflow: hidden;
             border-radius: clamp(22px, 3.5vw, 32px);
             background:
-                radial-gradient(circle at 88% 18%, rgba(201, 138, 54, 0.28) 0%, transparent 46%),
-                linear-gradient(122deg, #231710 0%, #344b23 50%, #4c6b34 86%, #6a833d 100%);
-            border: 1px solid rgba(244, 213, 158, 0.32);
+                radial-gradient(circle at 86% 18%, rgba(244, 208, 132, 0.25) 0%, transparent 45%),
+                linear-gradient(122deg, #1d090d 0%, #58151e 48%, #8f2a24 82%, #b87328 100%);
+            border: 1px solid rgba(244, 208, 132, 0.34);
             box-shadow: var(--shadow-royal);
-            color: var(--white);
+            color: var(--parchment-ivory);
         }
 
         .royal-hero::before {
             content: '';
             position: absolute;
             inset: 0;
-            background-image: radial-gradient(rgba(253, 246, 235, 0.16) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(255, 235, 190, 0.15) 1px, transparent 1px);
             background-size: 22px 22px;
             opacity: 0.45;
             pointer-events: none;
@@ -229,7 +204,7 @@
             top: -1.8rem;
             font-size: clamp(7.5rem, 18vw, 13.5rem);
             line-height: 1;
-            color: rgba(244, 213, 158, 0.13);
+            color: rgba(244, 208, 132, 0.12);
             pointer-events: none;
             user-select: none;
             animation: crestFloat 40s linear infinite;
@@ -241,17 +216,17 @@
         }
 
         /* ==========================================================================
-           STICKY FILTER DOCK & WARM CREAM MENU CARDS
+           STICKY FILTER DOCK & ROYAL MENU CARDS
            ========================================================================== */
         .royal-filter-dock {
             position: sticky;
             top: 108px;
             z-index: 30;
-            background: rgba(253, 246, 235, 0.92);
+            background: rgba(250, 244, 232, 0.88);
             backdrop-filter: blur(18px) saturate(160%);
             -webkit-backdrop-filter: blur(18px) saturate(160%);
-            border: 1px solid rgba(76, 107, 52, 0.22);
-            box-shadow: 0 12px 28px -10px rgba(42, 30, 22, 0.12);
+            border: 1px solid rgba(158, 34, 40, 0.14);
+            box-shadow: 0 12px 28px -10px rgba(46, 14, 18, 0.12);
             border-radius: 22px;
         }
 
@@ -264,33 +239,33 @@
 
         .cat-pill {
             transition: all 0.24s var(--ease-royal);
-            border: 1px solid rgba(76, 107, 52, 0.24);
-            background: rgba(255, 253, 249, 0.88);
-            color: var(--text);
+            border: 1px solid rgba(158, 34, 40, 0.18);
+            background: rgba(255, 255, 255, 0.78);
+            color: var(--ink-espresso);
             white-space: nowrap;
         }
         .cat-pill:hover {
-            border-color: var(--primary);
-            background: var(--white);
+            border-color: var(--royal-gold);
+            background: #ffffff;
             transform: translateY(-1px);
         }
         .cat-pill.active {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-            color: var(--white);
-            border-color: var(--primary-dark);
-            box-shadow: 0 6px 18px rgba(52, 75, 35, 0.28);
+            background: linear-gradient(135deg, #2c0e12 0%, #7d1c24 100%);
+            color: #fffdf9;
+            border-color: rgba(244, 208, 132, 0.55);
+            box-shadow: 0 6px 18px rgba(78, 18, 24, 0.26);
         }
 
         .filter-chip {
             transition: all 0.2s ease;
-            border: 1px solid rgba(76, 107, 52, 0.2);
-            background: rgba(255, 253, 249, 0.82);
-            color: var(--text-muted);
+            border: 1px solid rgba(158, 34, 40, 0.12);
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--ink-umber);
         }
         .filter-chip.active {
-            background: var(--bg-light);
-            border-color: var(--accent-gold);
-            color: var(--text);
+            background: rgba(216, 155, 60, 0.22);
+            border-color: rgba(180, 118, 26, 0.55);
+            color: #5e1720;
             font-weight: 700;
         }
 
@@ -298,13 +273,13 @@
             background: var(--glass-surface);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(76, 107, 52, 0.18);
+            border: 1px solid rgba(158, 34, 40, 0.13);
             border-radius: 26px;
             box-shadow: var(--shadow-card);
         }
 
         .royal-section-title {
-            color: var(--primary-dark);
+            color: var(--royal-crimson);
             letter-spacing: 0.08em;
             text-transform: uppercase;
             display: inline-flex;
@@ -316,13 +291,13 @@
             display: block;
             height: 2px;
             width: 42px;
-            background: linear-gradient(90deg, var(--primary), var(--accent-gold));
+            background: linear-gradient(90deg, var(--royal-crimson), var(--royal-gold));
             border-radius: 999px;
         }
 
         .royal-dish-item {
-            background: rgba(255, 253, 249, 0.86);
-            border: 1px solid rgba(76, 107, 52, 0.16);
+            background: rgba(255, 255, 255, 0.76);
+            border: 1px solid rgba(158, 34, 40, 0.11);
             border-radius: 20px;
             transition: all 0.3s var(--ease-royal);
             position: relative;
@@ -336,7 +311,7 @@
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--accent-gold));
+            background: linear-gradient(90deg, var(--royal-burgundy), var(--royal-gold));
             opacity: 0;
             transition: opacity 0.25s ease;
         }
@@ -344,8 +319,8 @@
         .royal-dish-item:hover {
             background: #ffffff;
             transform: translateY(-3px);
-            border-color: rgba(201, 138, 54, 0.55);
-            box-shadow: 0 14px 30px -10px rgba(42, 30, 22, 0.14);
+            border-color: rgba(216, 155, 60, 0.45);
+            box-shadow: 0 14px 30px -10px rgba(78, 22, 24, 0.14);
         }
 
         .royal-dish-item:hover::before {
@@ -354,15 +329,15 @@
 
         .royal-dish-item.unavailable {
             opacity: 0.62;
-            background: var(--bg-light);
+            background: rgba(245, 240, 232, 0.75);
         }
 
         .veg-mark {
             width: 15px;
             height: 15px;
             border-radius: 4px;
-            border: 1.5px solid var(--primary);
-            background: #f2f7ed;
+            border: 1.5px solid #15803d;
+            background: #f0fdf4;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -372,13 +347,13 @@
             width: 7px;
             height: 7px;
             border-radius: 999px;
-            background: var(--primary);
+            background: #15803d;
         }
 
         .royal-badge {
-            background: linear-gradient(135deg, #fdf0d5, #f4d59e);
-            color: #3c271b;
-            border: 1px solid rgba(201, 138, 54, 0.45);
+            background: linear-gradient(135deg, #fef08a, #facc15);
+            color: #292500;
+            border: 1px solid rgba(161, 98, 7, 0.28);
             font-size: 0.65rem;
             font-weight: 800;
             letter-spacing: 0.05em;
@@ -390,19 +365,19 @@
         }
 
         .btn-royal-add {
-            background: var(--bg);
-            border: 1.5px solid var(--primary);
-            color: var(--primary-dark);
+            background: linear-gradient(135deg, #fffdf9, #f7ede0);
+            border: 1.5px solid rgba(158, 34, 40, 0.34);
+            color: var(--royal-crimson);
             font-weight: 700;
             border-radius: 12px;
             transition: all 0.22s var(--ease-royal);
         }
         .btn-royal-add:hover:not(:disabled) {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            background: linear-gradient(135deg, #5e1720, #9e2228);
             color: #ffffff;
-            border-color: var(--primary-dark);
+            border-color: var(--royal-burgundy);
             transform: scale(1.03);
-            box-shadow: 0 6px 16px rgba(52, 75, 35, 0.25);
+            box-shadow: 0 6px 16px rgba(126, 23, 32, 0.25);
         }
         .btn-royal-add:disabled {
             opacity: 0.45;
@@ -410,28 +385,28 @@
         }
 
         .royal-stepper {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-            color: #ffffff;
-            border: 1px solid rgba(244, 213, 158, 0.45);
+            background: linear-gradient(135deg, #2c0e12, #6b1922);
+            color: #fffdf9;
+            border: 1px solid rgba(244, 208, 132, 0.45);
             border-radius: 12px;
-            box-shadow: 0 6px 16px rgba(35, 23, 16, 0.22);
+            box-shadow: 0 6px 16px rgba(54, 14, 19, 0.24);
         }
 
         /* ==========================================================================
-           CART BAR & RESPONSIVE DRAWER
+           CART BAR & RESPONSIVE DRAWER (BOTTOM SHEET ON MOBILE / SIDE ON DESKTOP)
            ========================================================================== */
         .royal-cart-bar {
-            background: linear-gradient(120deg, rgba(26, 17, 11, 0.98), rgba(41, 57, 29, 0.98));
+            background: linear-gradient(120deg, rgba(18, 10, 9, 0.97), rgba(58, 16, 22, 0.97));
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid rgba(201, 138, 54, 0.38);
-            box-shadow: 0 -14px 38px rgba(26, 17, 11, 0.38);
+            border-top: 1px solid rgba(244, 208, 132, 0.38);
+            box-shadow: 0 -14px 38px rgba(18, 6, 8, 0.35);
             padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
             transition: transform 0.38s var(--ease-royal);
         }
 
         .cart-sheet {
-            background: var(--white);
+            background: var(--parchment-ivory);
             transition: transform 0.35s var(--ease-royal);
         }
 
@@ -467,27 +442,26 @@
 
         .royal-input {
             background: #ffffff;
-            border: 1.5px solid #e2d1b5;
-            color: var(--text);
+            border: 1.5px solid #e4d5be;
             border-radius: 12px;
             transition: all 0.2s ease;
         }
         .royal-input:focus {
             outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(76, 107, 52, 0.18);
+            border-color: var(--royal-gold);
+            box-shadow: 0 0 0 4px rgba(216, 155, 60, 0.18);
         }
 
         .royal-waiter-fab {
-            background: linear-gradient(135deg, #d89b3c 0%, #b57624 100%);
-            color: #1f140d;
-            border: 2px solid #231710;
-            box-shadow: 0 12px 28px rgba(35, 23, 16, 0.32);
+            background: linear-gradient(135deg, #f4d084 0%, #d89b3c 100%);
+            color: #1f120b;
+            border: 2px solid #2c0e12;
+            box-shadow: 0 12px 28px rgba(44, 14, 18, 0.32);
             transition: all 0.28s var(--ease-royal);
         }
         .royal-waiter-fab:hover {
             transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 16px 34px rgba(201, 138, 54, 0.45);
+            box-shadow: 0 16px 34px rgba(216, 155, 60, 0.45);
         }
 
         @keyframes royalPop {
@@ -499,25 +473,25 @@
         }
 
         .royal-toast {
-            background: #1a110b;
+            background: rgba(24, 11, 14, 0.96);
             backdrop-filter: blur(14px);
-            border: 1px solid rgba(201, 138, 54, 0.45);
-            color: var(--white);
-            box-shadow: 0 16px 36px rgba(26, 17, 11, 0.38);
+            border: 1px solid rgba(244, 208, 132, 0.45);
+            color: #fffdf9;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
             transition: all 0.32s var(--ease-royal);
         }
     </style>
 </head>
-<body class="selection:bg-[#f3e6d0] selection:text-[#2a1e16] flex flex-col">
+<body class="selection:bg-amber-200 selection:text-stone-900 flex flex-col">
 
     <!-- ======================================================================
-         DARK ESPRESSO & MATCHA HEADER WITH TABLE BADGE
+         ROYAL HEADER WITH TABLE BADGE
          ====================================================================== -->
-    <header class="royal-header text-[#fdf6eb] sticky top-0 z-40">
+    <header class="royal-header text-[#FAF7F2] sticky top-0 z-40">
         <!-- Top Status Ribbon -->
         <div class="royal-top-strip py-1 px-3 text-center flex items-center justify-center gap-2">
             <span class="live-dot"></span>
-            <span>brew 11:11 Artisan Kitchen • Anand, Gujarat • Slow Sips &amp; Golden Hours</span>
+            <span>Mama Mia Artisan Kitchen • Anand, Gujarat • Wood-Fired &amp; Handcrafted</span>
         </div>
 
         <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2.5">
@@ -526,25 +500,25 @@
                 <div class="royal-crest w-11 h-11 rounded-full flex items-center justify-center font-serif text-lg font-bold text-white shrink-0">
                     <img
                         src="155963.png"
-                        alt="brew 11:11 Artisan Kitchen Logo"
+                        alt="Mama Mia Artisan Kitchen Logo"
                         class="royal-logo-img"
                         onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
                     />
-                    <img id="header-logo-fallback" src="pri.png" alt="brew 11:11 Artisan Kitchen logo fallback" class="royal-logo-img hidden" />
+                    <img id="header-logo-fallback" src="pri.png" alt="Mama Mia Artisan Kitchen logo fallback" class="royal-logo-img hidden" />
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-sm sm:text-lg font-bold tracking-wide text-[#fdf6eb] truncate">
-                        brew 11:11 Artisan Kitchen
+                    <h1 class="text-sm sm:text-lg font-bold tracking-wide text-amber-50 truncate">
+                        Mama Mia Artisan Kitchen
                     </h1>
-                    <p class="text-[11px] text-[#f4d59e]/80 truncate hidden sm:block">
-                        Sundaram, Anand - Vidyanagar Rd • Matcha, Coffee &amp; Artisan Rituals
+                    <p class="text-[11px] text-amber-200/75 truncate hidden sm:block">
+                        Sundaram, Anand - Vidyanagar Rd • Authentic Italian
                     </p>
                 </div>
             </div>
 
             <!-- Table Selector Pill -->
-            <button type="button" id="table-badge" onclick="window.openTableModal()" class="table-badge-btn text-[#fdf6eb] px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer">
-                <i class="fa-solid fa-chair text-[#c98a36]"></i>
+            <button type="button" id="table-badge" onclick="window.openTableModal()" class="table-badge-btn text-amber-200 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer">
+                <i class="fa-solid fa-chair text-amber-400"></i>
                 <span id="current-table-text">Table: --</span>
             </button>
         </div>
@@ -557,27 +531,27 @@
 
         <!-- CUSTOMER QR ORDERING MENU -->
         <div id="view-menu" class="space-y-5 sm:space-y-6">
-            <!-- Matcha & Golden Hour Editorial Hero -->
+            <!-- Royal Editorial Hero -->
             <section class="royal-hero p-5 sm:p-8 md:p-10">
                 <div class="royal-hero-emblem" aria-hidden="true">✦</div>
                 <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
                     <div class="max-w-2xl">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#f4d59e]/35 text-[#f4d59e] text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-3">
-                            <i class="fa-solid fa-leaf text-[#8ab85c]"></i>
-                            <span>Slow Sips • Golden Hours • Open Sky</span>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-300/35 text-amber-200 text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-3">
+                            <i class="fa-solid fa-crown text-amber-300"></i>
+                            <span>Artisan Italian Kitchen • Anand</span>
                         </div>
                         <h2 class="font-serif font-bold text-2xl sm:text-4xl md:text-5xl leading-[1.08] mb-2.5">
-                            Handcrafted Rituals,<br class="hidden sm:inline"> Sip Slow &amp; Savor.
+                            Handcrafted Italian,<br class="hidden sm:inline"> Crafted to Perfection.
                         </h2>
-                        <p class="text-xs sm:text-sm md:text-base text-[#fdf6eb]/85 leading-relaxed max-w-xl">
-                            Ceremonial-grade matcha flights, specialty coffee brews, protein smoothie bowls, sourdough toasts, artisan breads, and Basque cheesecakes.
+                        <p class="text-xs sm:text-sm md:text-base text-amber-50/80 leading-relaxed max-w-xl">
+                            Freshly rolled pastas, 10&quot; brick-oven pizzas, warm garlic breads &amp; knots, decadent cheesecakes &amp; tiramisu, cookies, and chilled drinks.
                         </p>
                     </div>
 
                     <div id="hero-logo-badge" class="royal-hero-logo-ring shrink-0 self-start sm:self-center">
                         <img
                             src="pri.png"
-                            alt="brew 11:11 Artisan Kitchen Circular Chef Emblem"
+                            alt="Mama Mia Artisan Kitchen Circular Chef Emblem"
                             class="royal-logo-img"
                             onerror="document.getElementById('hero-logo-badge').style.display='none';"
                         />
@@ -589,15 +563,15 @@
             <section class="royal-filter-dock p-3 sm:p-4 space-y-3" aria-label="Menu Search and Categories">
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                     <div class="relative flex-1">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#675446] text-xs"></i>
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
                         <input
                             type="text"
                             id="menu-search"
                             oninput="window.handleSearchInput()"
-                            placeholder="Search matcha, coffee, smoothies, avocado toast, cheesecake..."
-                            class="royal-input w-full pl-9 pr-8 py-2 text-xs sm:text-sm text-[#2a1e16] placeholder:text-[#675446]/70"
+                            placeholder="Search pasta, pizza, garlic bread, tiramisu, cookies..."
+                            class="royal-input w-full pl-9 pr-8 py-2 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400"
                         />
-                        <button type="button" id="clear-search-btn" onclick="window.clearMenuSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#675446] hover:text-[#2a1e16] p-1" title="Clear search">
+                        <button type="button" id="clear-search-btn" onclick="window.clearMenuSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1" title="Clear search">
                             <i class="fa-solid fa-circle-xmark text-xs"></i>
                         </button>
                     </div>
@@ -615,7 +589,7 @@
                     </div>
                 </div>
 
-                <!-- Category Tabs -->
+                <!-- Category Tabs (PASTA, PIZZA, BREADS, DESSERT, COOKIE, DRINKS) -->
                 <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5">
                     <!-- Rendered dynamically from menu state -->
                 </div>
@@ -628,12 +602,12 @@
 
             <!-- Empty Filter Fallback -->
             <div id="customer-menu-empty" class="hidden royal-paper-card p-10 text-center space-y-3">
-                <div class="w-14 h-14 rounded-2xl bg-[#f3e6d0] text-[#344b23] flex items-center justify-center mx-auto text-2xl">
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mx-auto text-2xl">
                     <i class="fa-solid fa-utensils"></i>
                 </div>
-                <h3 class="font-serif text-xl font-bold text-[#2a1e16]">No Dishes Match Your Filter</h3>
-                <p class="text-xs sm:text-sm text-[#675446]">Try clearing your search or selecting another category.</p>
-                <button type="button" onclick="window.resetMenuFilters()" class="bg-[#4c6b34] hover:bg-[#344b23] text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                <h3 class="font-serif text-xl font-bold text-stone-900">No Dishes Match Your Filter</h3>
+                <p class="text-xs sm:text-sm text-stone-500">Try clearing your search or selecting another category.</p>
+                <button type="button" onclick="window.resetMenuFilters()" class="bg-[#5e1720] hover:bg-[#7d1c24] text-amber-50 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer">
                     Reset Filters
                 </button>
             </div>
@@ -642,26 +616,26 @@
     </main>
 
     <!-- ======================================================================
-         DARK ESPRESSO FOOTER
+         ROYAL FOOTER
          ====================================================================== -->
-    <footer class="relative z-10 bg-[#1a110b] text-[#e7d8c1] py-8 px-4 text-center text-xs border-t border-[#c98a36]/25">
+    <footer class="relative z-10 bg-[#140a0c] text-stone-400 py-8 px-4 text-center text-xs border-t border-amber-400/20">
         <div class="max-w-5xl mx-auto space-y-2">
-            <div id="footer-logo-wrap" class="w-14 h-14 mx-auto mb-2 rounded-full overflow-hidden border border-[#c98a36]/50 bg-[#fffdf9] p-0.5 shadow-md">
+            <div id="footer-logo-wrap" class="w-14 h-14 mx-auto mb-2 rounded-full overflow-hidden border border-amber-400/40 bg-white/95 p-0.5 shadow-md">
                 <img
                     src="pri.png"
-                    alt="brew 11:11 Artisan Kitchen Emblem"
+                    alt="Mama Mia Artisan Kitchen Emblem"
                     class="royal-logo-img"
                     onerror="document.getElementById('footer-logo-wrap').style.display='none';"
                 />
             </div>
-            <p class="font-serif text-[#fdf6eb] text-base font-bold tracking-wide">brew 11:11 Artisan Kitchen</p>
-            <p class="text-[#e7d8c1]/80">Sundaram, Anand - Vidyanagar Rd, Vivekanand Wadi, Anand, Gujarat</p>
-            <p class="text-[#e7d8c1]/65">Slow Sips • Golden Hours • Open Sky</p>
+            <p class="font-serif text-amber-100 text-base font-bold tracking-wide">Mama Mia Artisan Kitchen</p>
+            <p class="text-stone-400">Sundaram, Anand - Vidyanagar Rd, Vivekanand Wadi, Anand, Gujarat</p>
+            <p class="text-stone-500">Authentic Wood-Fired &amp; Handcrafted Italian • Pure Vegetarian</p>
             <div class="pt-2">
-                <a href="kds.html" target="_blank" class="text-[#c98a36] hover:text-[#f4d59e] hover:underline font-semibold">🖥️ Open Kitchen Display System (KDS)</a>
+                <a href="kds.html" target="_blank" class="text-amber-400 hover:underline font-semibold">🖥️ Open Kitchen Display System (KDS)</a>
             </div>
-            <p class="pt-2 text-[11px] text-[#e7d8c1]/55">© 2026 brew 11:11 Artisan Kitchen • All rights reserved.</p>
-            <p class="pt-2 text-[11px] text-[#e7d8c1]/55">© 2026 Developed By • <a href="https://www.strojan.in" target="_blank" class="text-[#c98a36] hover:text-[#f4d59e] hover:underline">STROJAN</a></p>
+            <p class="pt-2 text-[11px] text-stone-600">© 2026 Mama Mia Artisan Kitchen • All rights reserved.</p>
+            <p class="pt-2 text-[11px] text-stone-600">© 2026 Developed By • <a href="https://www.strojan.in" target="_blank" class="text-amber-400 hover:underline">STROJAN</a></p>
         </div>
     </footer>
 
@@ -678,16 +652,16 @@
     <div id="cart-bar" class="royal-cart-bar fixed bottom-0 left-0 right-0 text-white px-4 pt-3 z-40 transform translate-y-full">
         <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 cursor-pointer" onclick="window.toggleCartDrawer()">
-                <div class="relative bg-gradient-to-br from-[#4c6b34] to-[#344b23] w-11 h-11 rounded-2xl flex items-center justify-center text-[#fdf6eb] shadow-lg border border-[#f4d59e]/40">
+                <div class="relative bg-gradient-to-br from-amber-400 to-amber-600 w-11 h-11 rounded-2xl flex items-center justify-center text-stone-950 shadow-lg">
                     <i class="fa-solid fa-bag-shopping text-lg"></i>
-                    <span id="cart-count-badge" class="absolute -top-1.5 -right-1.5 bg-[#c98a36] text-[#1a110b] text-[10px] min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center font-extrabold border-2 border-[#1a110b]">0</span>
+                    <span id="cart-count-badge" class="absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[10px] min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center font-extrabold border-2 border-[#1c0c0f]">0</span>
                 </div>
                 <div>
-                    <p class="text-[11px] text-[#f4d59e]/80 font-medium uppercase tracking-wider">Total Amount</p>
-                    <p class="text-lg sm:text-xl font-bold font-serif text-[#fdf6eb] tabular-nums" id="cart-bar-total">₹0</p>
+                    <p class="text-[11px] text-amber-200/75 font-medium uppercase tracking-wider">Total Amount</p>
+                    <p class="text-lg sm:text-xl font-bold font-serif text-amber-400 tabular-nums" id="cart-bar-total">₹0</p>
                 </div>
             </div>
-            <button type="button" onclick="window.toggleCartDrawer()" class="bg-gradient-to-r from-[#d89b3c] to-[#c98a36] hover:from-[#e6ac4f] hover:to-[#d89b3c] text-[#1a110b] font-extrabold px-5 sm:px-7 py-3 rounded-xl shadow-lg transition flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider cursor-pointer">
+            <button type="button" onclick="window.toggleCartDrawer()" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 font-extrabold px-5 sm:px-7 py-3 rounded-xl shadow-lg transition flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider cursor-pointer">
                 <span>View Cart</span>
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
@@ -699,125 +673,125 @@
          ====================================================================== -->
 
     <!-- Table Selection Modal -->
-    <div id="table-modal" class="fixed inset-0 bg-[#1a110b]/75 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
-        <div class="animate-royal-pop bg-[#fffdf9] rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#4c6b34]/25 text-center">
-            <div class="w-12 h-12 bg-[#fdf6eb] text-[#344b23] rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl border border-[#4c6b34]/25">
+    <div id="table-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
+        <div class="animate-royal-pop bg-[#fffdf9] rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-amber-900/15 text-center">
+            <div class="w-12 h-12 bg-amber-100 text-[#5e1720] rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl border border-amber-200">
                 <i class="fa-solid fa-chair"></i>
             </div>
-            <h3 class="text-2xl font-bold font-serif text-[#2a1e16] mb-1">Select Your Table</h3>
-            <p class="text-xs text-[#675446] mb-4">Choose dining table 1–6 or Pickup / Self-Service.</p>
+            <h3 class="text-2xl font-bold font-serif text-stone-900 mb-1">Select Your Table</h3>
+            <p class="text-xs text-stone-500 mb-4">Choose dining table 1–6 or Pickup / Self-Service.</p>
 
             <div class="grid grid-cols-3 gap-2.5 mb-5" id="table-buttons">
                 <!-- Generated via JS -->
             </div>
 
-            <button type="button" onclick="window.closeTableModal()" class="w-full bg-[#344b23] hover:bg-[#4c6b34] text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-lg cursor-pointer">
+            <button type="button" onclick="window.closeTableModal()" class="w-full bg-[#2c0e12] hover:bg-[#46151c] text-amber-50 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-lg cursor-pointer">
                 Confirm Table
             </button>
         </div>
     </div>
 
     <!-- Call Waiter Modal -->
-    <div id="call-modal" class="fixed inset-0 bg-[#1a110b]/75 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
-        <div class="animate-royal-pop bg-[#fffdf9] rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#4c6b34]/25 text-center">
-            <div class="w-12 h-12 bg-[#fdf6eb] text-[#344b23] rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl border border-[#4c6b34]/25">
+    <div id="call-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
+        <div class="animate-royal-pop bg-[#fffdf9] rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-amber-900/15 text-center">
+            <div class="w-12 h-12 bg-amber-100 text-[#5e1720] rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl border border-amber-200">
                 <i class="fa-solid fa-bell"></i>
             </div>
-            <h3 class="text-2xl font-bold font-serif text-[#2a1e16] mb-1">Call Waiter to Table</h3>
-            <p class="text-xs text-[#675446] mb-4">
-                Select assistance reason for <span id="call-modal-table" class="font-bold text-[#344b23]">Table --</span>.
+            <h3 class="text-2xl font-bold font-serif text-stone-900 mb-1">Call Waiter to Table</h3>
+            <p class="text-xs text-stone-500 mb-4">
+                Select assistance reason for <span id="call-modal-table" class="font-bold text-[#9e2228]">Table --</span>.
             </p>
 
             <div class="grid grid-cols-2 gap-2.5 mb-5">
-                <button type="button" onclick="window.submitCall('Water')" class="p-3 bg-[#fdf6eb] hover:bg-[#f3e6d0] border border-[#4c6b34]/20 hover:border-[#c98a36] rounded-xl text-xs font-bold text-[#2a1e16] transition flex flex-col items-center gap-1.5 cursor-pointer">
-                    <i class="fa-solid fa-glass-water text-base text-[#4c6b34]"></i>
+                <button type="button" onclick="window.submitCall('Water')" class="p-3 bg-white hover:bg-amber-50 border border-stone-200 hover:border-amber-400 rounded-xl text-xs font-bold text-stone-800 transition flex flex-col items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-glass-water text-base text-amber-600"></i>
                     <span>Water</span>
                 </button>
-                <button type="button" onclick="window.submitCall('Bill')" class="p-3 bg-[#fdf6eb] hover:bg-[#f3e6d0] border border-[#4c6b34]/20 hover:border-[#c98a36] rounded-xl text-xs font-bold text-[#2a1e16] transition flex flex-col items-center gap-1.5 cursor-pointer">
-                    <i class="fa-solid fa-file-invoice-dollar text-base text-[#4c6b34]"></i>
+                <button type="button" onclick="window.submitCall('Bill')" class="p-3 bg-white hover:bg-amber-50 border border-stone-200 hover:border-amber-400 rounded-xl text-xs font-bold text-stone-800 transition flex flex-col items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-file-invoice-dollar text-base text-amber-600"></i>
                     <span>Bill / Checkout</span>
                 </button>
-                <button type="button" onclick="window.submitCall('Cutlery')" class="p-3 bg-[#fdf6eb] hover:bg-[#f3e6d0] border border-[#4c6b34]/20 hover:border-[#c98a36] rounded-xl text-xs font-bold text-[#2a1e16] transition flex flex-col items-center gap-1.5 cursor-pointer">
-                    <i class="fa-solid fa-utensils text-base text-[#4c6b34]"></i>
+                <button type="button" onclick="window.submitCall('Cutlery')" class="p-3 bg-white hover:bg-amber-50 border border-stone-200 hover:border-amber-400 rounded-xl text-xs font-bold text-stone-800 transition flex flex-col items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-utensils text-base text-amber-600"></i>
                     <span>Cutlery / Napkins</span>
                 </button>
-                <button type="button" onclick="window.submitCall('General Assistance')" class="p-3 bg-[#fdf6eb] hover:bg-[#f3e6d0] border border-[#4c6b34]/20 hover:border-[#c98a36] rounded-xl text-xs font-bold text-[#2a1e16] transition flex flex-col items-center gap-1.5 cursor-pointer">
-                    <i class="fa-solid fa-user-tie text-base text-[#4c6b34]"></i>
+                <button type="button" onclick="window.submitCall('General Assistance')" class="p-3 bg-white hover:bg-amber-50 border border-stone-200 hover:border-amber-400 rounded-xl text-xs font-bold text-stone-800 transition flex flex-col items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-user-tie text-base text-amber-600"></i>
                     <span>Waiter / General</span>
                 </button>
             </div>
 
-            <button type="button" onclick="window.closeCallModal()" class="w-full bg-[#f3e6d0] hover:bg-[#e4d2b4] text-[#2a1e16] font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider transition cursor-pointer">
+            <button type="button" onclick="window.closeCallModal()" class="w-full bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider transition cursor-pointer">
                 Cancel
             </button>
         </div>
     </div>
 
     <!-- Responsive Cart Drawer Modal -->
-    <div id="cart-drawer" class="cart-overlay fixed inset-0 bg-[#1a110b]/75 z-50 flex hidden backdrop-blur-sm" onclick="if(event.target === this) window.toggleCartDrawer()">
+    <div id="cart-drawer" class="cart-overlay fixed inset-0 bg-black/70 z-50 flex hidden backdrop-blur-sm" onclick="if(event.target === this) window.toggleCartDrawer()">
         <div class="cart-sheet flex flex-col shadow-2xl overflow-hidden">
-            <div class="sm:hidden pt-2.5 pb-1 flex justify-center bg-[#fdf6eb]">
-                <span class="w-10 h-1.5 rounded-full bg-[#675446]/35"></span>
+            <div class="sm:hidden pt-2.5 pb-1 flex justify-center bg-[#faf4e8]">
+                <span class="w-10 h-1.5 rounded-full bg-stone-300"></span>
             </div>
 
-            <div class="p-4 border-b border-[#f3e6d0] flex items-center justify-between bg-[#fdf6eb]">
+            <div class="p-4 border-b border-stone-200 flex items-center justify-between bg-[#faf4e8]">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-[#f3e6d0] text-[#344b23] flex items-center justify-center">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-[#5e1720] flex items-center justify-center">
                         <i class="fa-solid fa-basket-shopping"></i>
                     </div>
                     <div>
-                        <h2 class="font-serif font-bold text-lg text-[#2a1e16] leading-tight">Your Order Cart</h2>
-                        <p class="text-[11px] font-semibold text-[#4c6b34]" id="cart-drawer-table">Table: --</p>
+                        <h2 class="font-serif font-bold text-lg text-stone-900 leading-tight">Your Order Cart</h2>
+                        <p class="text-[11px] font-semibold text-[#9e2228]" id="cart-drawer-table">Table: --</p>
                     </div>
                 </div>
-                <button type="button" onclick="window.toggleCartDrawer()" class="w-8 h-8 rounded-full bg-[#f3e6d0] hover:bg-[#e4d2b4] text-[#2a1e16] flex items-center justify-center transition cursor-pointer">
+                <button type="button" onclick="window.toggleCartDrawer()" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-700 flex items-center justify-center transition cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <div class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#fffdf9]" id="cart-items-container">
+            <div class="flex-1 overflow-y-auto p-4 space-y-3" id="cart-items-container">
                 <!-- Populated dynamically -->
             </div>
 
-            <div class="p-4 bg-[#fdf6eb] border-t border-[#f3e6d0] space-y-2.5">
+            <div class="p-4 bg-[#faf4e8] border-t border-stone-200 space-y-2.5">
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-[11px] font-bold text-[#2a1e16] mb-1">Your Name <span class="text-[#c98a36]">*</span></label>
+                        <label class="block text-[11px] font-bold text-stone-700 mb-1">Your Name <span class="text-red-600">*</span></label>
                         <input type="text" id="cust-name" placeholder="Required" required class="royal-input w-full text-xs sm:text-sm px-3 py-2">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-[#2a1e16] mb-1">Phone Number <span class="text-[#c98a36]">*</span></label>
+                        <label class="block text-[11px] font-bold text-stone-700 mb-1">Phone Number <span class="text-red-600">*</span></label>
                         <input type="tel" id="cust-phone" placeholder="Required (10 digits)" required class="royal-input w-full text-xs sm:text-sm px-3 py-2">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold text-[#2a1e16] mb-1">Special Cooking Instructions</label>
-                    <input type="text" id="cust-notes" placeholder="e.g. Oat milk, less sweet, extra crunch..." class="royal-input w-full text-xs sm:text-sm px-3 py-2">
+                    <label class="block text-[11px] font-bold text-stone-700 mb-1">Special Cooking Instructions</label>
+                    <input type="text" id="cust-notes" placeholder="e.g. Less spicy, extra cheese..." class="royal-input w-full text-xs sm:text-sm px-3 py-2">
                 </div>
             </div>
 
-            <div class="p-4 border-t border-[#f3e6d0] bg-[#fffdf9] space-y-3">
+            <div class="p-4 border-t border-stone-200 bg-white space-y-3">
                 <div class="space-y-1.5 text-xs sm:text-sm tabular-nums">
-                    <div class="flex justify-between text-[#675446]">
+                    <div class="flex justify-between text-stone-600">
                         <span>Subtotal</span>
-                        <span id="cart-subtotal" class="font-semibold text-[#2a1e16]">₹0</span>
+                        <span id="cart-subtotal" class="font-semibold text-stone-800">₹0</span>
                     </div>
-                    <div class="flex justify-between text-[#675446]">
+                    <div class="flex justify-between text-stone-600">
                         <span>Taxes</span>
-                        <span id="cart-tax" class="font-semibold text-[#2a1e16]">₹0</span>
+                        <span id="cart-tax" class="font-semibold text-stone-800">₹0</span>
                     </div>
-                    <div class="flex justify-between font-bold text-base sm:text-lg text-[#2a1e16] border-t border-[#f3e6d0] pt-1.5">
+                    <div class="flex justify-between font-bold text-base sm:text-lg text-stone-900 border-t border-stone-200 pt-1.5">
                         <span class="font-serif">Grand Total</span>
-                        <span id="cart-grand-total" class="text-[#344b23] font-extrabold">₹0</span>
+                        <span id="cart-grand-total" class="text-[#9e2228] font-extrabold">₹0</span>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 pt-1">
-                    <button type="button" onclick="window.placeOrder('kitchen')" class="bg-[#231710] hover:bg-[#3c271b] text-[#fdf6eb] font-bold py-3 px-3 rounded-xl text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-bell-concierge text-[#c98a36]"></i>
+                    <button type="button" onclick="window.placeOrder('kitchen')" class="bg-[#2c0e12] hover:bg-[#49151d] text-amber-50 font-bold py-3 px-3 rounded-xl text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-bell-concierge text-amber-300"></i>
                         <span>Send to Kitchen</span>
                     </button>
-                    <button type="button" onclick="window.placeOrder('whatsapp')" class="bg-[#4c6b34] hover:bg-[#344b23] text-white font-bold py-3 px-3 rounded-xl text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <button type="button" onclick="window.placeOrder('whatsapp')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-3 rounded-xl text-xs uppercase tracking-wider shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-base"></i>
                         <span>WhatsApp</span>
                     </button>
@@ -827,17 +801,17 @@
     </div>
 
     <!-- Order Success Modal -->
-    <div id="success-modal" class="fixed inset-0 bg-[#1a110b]/75 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
-        <div class="animate-royal-pop bg-[#fffdf9] rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4 border border-[#4c6b34]/25">
-            <div class="w-16 h-16 bg-[#f2f7ed] text-[#4c6b34] rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
+    <div id="success-modal" class="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
+        <div class="animate-royal-pop bg-[#fffdf9] rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4 border border-amber-900/15">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
                 <i class="fa-solid fa-check"></i>
             </div>
-            <h3 class="text-2xl font-bold font-serif text-[#2a1e16]">Order Placed!</h3>
-            <p class="text-xs sm:text-sm text-[#675446]" id="success-message">Your order has been successfully sent to the kitchen.</p>
-            <div class="bg-[#fdf6eb] p-3 rounded-2xl text-xs text-[#2a1e16] border border-[#4c6b34]/20 font-semibold" id="success-order-id">
+            <h3 class="text-2xl font-bold font-serif text-stone-900">Order Placed!</h3>
+            <p class="text-xs sm:text-sm text-stone-600" id="success-message">Your order has been successfully sent to the kitchen.</p>
+            <div class="bg-[#faf4e8] p-3 rounded-2xl text-xs text-stone-700 border border-amber-900/15 font-semibold" id="success-order-id">
                 Order ID: #ORD-12345
             </div>
-            <button type="button" onclick="window.closeSuccessModal()" class="w-full bg-gradient-to-r from-[#d89b3c] to-[#c98a36] hover:from-[#e6ac4f] hover:to-[#d89b3c] text-[#1a110b] font-extrabold py-3 rounded-xl text-xs uppercase tracking-wider shadow transition cursor-pointer">
+            <button type="button" onclick="window.closeSuccessModal()" class="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 font-extrabold py-3 rounded-xl text-xs uppercase tracking-wider shadow transition cursor-pointer">
                 Order More Items
             </button>
         </div>
@@ -845,7 +819,7 @@
 
     <!-- Non-Blocking Toast Notification -->
     <div id="royal-toast" class="royal-toast fixed top-28 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs sm:text-sm font-semibold opacity-0 pointer-events-none translate-y-[-10px] max-w-[92vw]">
-        <i id="royal-toast-icon" class="fa-solid fa-circle-check text-[#c98a36] shrink-0"></i>
+        <i id="royal-toast-icon" class="fa-solid fa-circle-check text-amber-400 shrink-0"></i>
         <span id="royal-toast-text">Updated</span>
     </div>
 
@@ -860,328 +834,360 @@
                1. EXACT MENU DATA (CLEANED ENCODING: ₹, Jalapeños, exact names)
                ------------------------------------------------------------------ */
             const INITIAL_MENU_DATA = [
-                            {
-                                            "category": "MATCHA",
-                                            "subtitle": "The Matcha Flight",
-                                            "portion": "",
-                                            "items": [
-                                                            {
-                                                                            "name": "Coconut Cloud",
-                                                                            "price": 310,
-                                                                            "description": "Ceremonial matcha, chilled coconut water, coconut cloud, ice, ~70 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Banana Moon",
-                                                                            "price": 350,
-                                                                            "description": "Matcha, banana milk, maple syrup, ice, fresh banana, ~170 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Iced Matcha",
-                                                                            "price": 310,
-                                                                            "description": "Matcha, filtered water, ice, ~10 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Warm Zen",
-                                                                            "price": 330,
-                                                                            "description": "Ceremonial matcha, steamed oat milk, gently sweetened, ~130 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Pure Ritual",
-                                                                            "price": 310,
-                                                                            "description": "Ceremonial-grade matcha, filtered warm water, whisked pure, ~5 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Classic",
-                                                                            "price": 310,
-                                                                            "description": "Ceremonial matcha, oat milk, ice, lightly sweetened, ~120 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Earth Cloud",
-                                                                            "price": 360,
-                                                                            "description": "Ceremonial matcha, blue spirulina, oat milk, ice, ~135 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Soleil Mango (Seasonal)",
-                                                                            "price": 340,
-                                                                            "description": "Matcha, house-made mango purée, oat milk, ice, fresh mango, ~165 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Rose Petal Strawberry",
-                                                                            "price": 340,
-                                                                            "description": "Matcha, house-made strawberry purée, oat milk, ice, dried rose petals, ~145 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Midnight Blueberry",
-                                                                            "price": 340,
-                                                                            "description": "Matcha, house-made blueberry purée, oat milk, ice, blueberry dust, ~150 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            }
-                                            ]
-                            },
-                            {
-                                            "category": "COFFEE",
-                                            "subtitle": "The Coffee Flight",
-                                            "portion": "",
-                                            "items": [
-                                                            {
-                                                                            "name": "Mayur's Fav Latte",
-                                                                            "price": 310,
-                                                                            "description": "Espresso, milk, ice, vanilla ice cream, cacao powder, ~220 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Blue Ocean Latte",
-                                                                            "price": 310,
-                                                                            "description": "Double espresso, milk, ice, blue spirulina foam, ~150 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Saigon Brew",
-                                                                            "price": 260,
-                                                                            "description": "Vietnamese soul cold brew, condensed milk, ice, ~130 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Irish Whisper",
-                                                                            "price": 310,
-                                                                            "description": "Espresso, steamed milk, condensed milk, cream float, ~210 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Iced Americano",
-                                                                            "price": 220,
-                                                                            "description": "Double espresso, filtered water, ice, ~10 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Roniee's Whiskey Brew",
-                                                                            "price": 250,
-                                                                            "description": "Single-origin coffee, smoky whiskey aroma, hot pour-over, ~5 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Hot Ritual",
-                                                                            "price": 250,
-                                                                            "description": "Espresso, steamed milk, ~120 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "11:11 Caramel Dream",
-                                                                            "price": 310,
-                                                                            "description": "Double espresso, milk, salted caramel, ice, ~190 kcal",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            }
-                                            ]
-                            },
-                            {
-                                            "category": "SMOOTHIES",
-                                            "subtitle": "Smoothie's",
-                                            "portion": "",
-                                            "items": [
-                                                            {
-                                                                            "name": "Blueberry",
-                                                                            "price": 340,
-                                                                            "description": "Frozen blueberries, banana, Greek yogurt, coconut milk, whey protein, agave syrup, ~27 g protein",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Strawberry",
-                                                                            "price": 340,
-                                                                            "description": "Frozen strawberries, banana, Greek yogurt, coconut milk, whey protein, agave syrup, ~28 g protein",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Mixed Berrie's",
-                                                                            "price": 360,
-                                                                            "description": "Frozen blueberry, strawberry, raspberry, banana, Greek yogurt, coconut milk, whey protein, agave syrup, ~28 g protein",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Cacao Banana",
-                                                                            "price": 340,
-                                                                            "description": "Frozen banana, raw unsweetened cacao, Greek yogurt, chocolate whey protein, almond milk, agave syrup, ~30 g protein",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Mango (Seasonal)",
-                                                                            "price": 340,
-                                                                            "description": "Frozen mango, banana, Greek yogurt, whey protein, almond milk, agave syrup, ~28 g protein",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            }
-                                            ]
-                            },
-                            {
-                                            "category": "SMOOTHIE BOWLS",
-                                            "subtitle": "Smoothie Bowls",
-                                            "portion": "",
-                                            "items": [
-                                                            {
-                                                                            "name": "Açaí Bowl",
-                                                                            "price": 499,
-                                                                            "description": "Açaí, mixed berries, banana, coconut milk, whey protein, granola, fresh berries, coconut flakes, chia seeds",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Blue Soul Bowl",
-                                                                            "price": 499,
-                                                                            "description": "Blue spirulina, banana, coconut milk, whey protein, Greek yogurt, granola, banana, pineapple, coconut flakes, chia seeds",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Banana Cacao Hemp",
-                                                                            "price": 499,
-                                                                            "description": "Banana, raw cacao, hemp seeds, coconut milk, chocolate whey protein, Greek yogurt, granola, cacao nibs, banana",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            }
-                                            ]
-                            },
-                            {
-                                            "category": "TOAST",
-                                            "subtitle": "The Toast Ritual",
-                                            "portion": "",
-                                            "items": [
-                                                            {
-                                                                            "name": "Whipped Avocado",
-                                                                            "price": 480,
-                                                                            "description": "Whipped avocado, chilli crunch, fresh herbs, extra virgin olive oil, sourdough bread",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Classic Hummus",
-                                                                            "price": 460,
-                                                                            "description": "Whipped classic hummus, roasted chickpeas, cherry tomatoes, micro greens, seed mix, olive oil, sourdough bread",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Pink Hummus",
-                                                                            "price": 460,
-                                                                            "description": "Whipped beetroot hummus, cucumber ribbons, micro greens, seed mix, olive oil, sourdough bread",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            }
-                                            ]
-                            },
-                            {
-                                            "category": "BREAD",
-                                            "subtitle": "The Bread Ritual",
-                                            "portion": "",
-                                            "items": [
-                                                            {
-                                                                            "name": "Focaccia Aloo Tiki Sandwich",
-                                                                            "price": 420,
-                                                                            "description": "Focaccia bread, aloo tiki, lettuce, cherry tomato, pickled onions, green chutney, spiced mayo, micro greens",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Cheese Garlic",
-                                                                            "price": 380,
-                                                                            "description": "Multigrain bread / whole wheat bread, mozzarella cheese, parmesan, fresh herbs",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            }
-                                            ]
-                            },
-                            {
-                                            "category": "SIDES",
-                                            "subtitle": "The Side Ritual",
-                                            "portion": "",
-                                            "items": [
-                                                            {
-                                                                            "name": "Classic Fries",
-                                                                            "price": 220,
-                                                                            "description": "Crispy fries, sea salt, herbs",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Peri Peri Fries",
-                                                                            "price": 250,
-                                                                            "description": "Crispy fries, peri peri seasoning, herbs",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Ragi Nachos",
-                                                                            "price": 350,
-                                                                            "description": "Ragi nachos, guacamole, salsa, cheese sauce, jalapeño, micro greens",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            }
-                                            ]
-                            },
-                            {
-                                            "category": "SWEETS",
-                                            "subtitle": "The Sweet Ritual",
-                                            "portion": "",
-                                            "items": [
-                                                            {
-                                                                            "name": "Classic Basque Cheesecake",
-                                                                            "price": 320,
-                                                                            "description": "Classic Basque cheesecake",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Matcha Basque Cheesecake",
-                                                                            "price": 360,
-                                                                            "description": "Matcha Basque cheesecake",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Matcha Cookie",
-                                                                            "price": 140,
-                                                                            "description": "Matcha cookie",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            },
-                                                            {
-                                                                            "name": "Chocolate Cookie",
-                                                                            "price": 130,
-                                                                            "description": "Chocolate cookie",
-                                                                            "available": true,
-                                                                            "image": ""
-                                                            }
-                                            ]
-                            }
+                {
+                    category: "PASTA",
+                    subtitle: "Fettuccine Pasta",
+                    portion: "250g | ₹229",
+                    items: [
+                        {
+                            name: "Creamy Mushroom Alfredo",
+                            price: 229,
+                            badge: "⭐",
+                            description: "Fettuccine pasta, basil, garlic, Alfredo sauce",
+                            available: true,
+                            image: ""
+                        },
+                        {
+                            name: "Aglio Olio",
+                            price: 229,
+                            description: "Spaghetti pasta, Parmesan cheese, garlic, EVOO sauce",
+                            available: true
+                        },
+                        {
+                            name: "Pesto Spaghetti",
+                            price: 229,
+                            description: "Spaghetti pasta, cherry tomatoes, pesto sauce",
+                            available: true
+                        },
+                        {
+                            name: "Classic Pomodoro",
+                            price: 229,
+                            description: "Spaghetti pasta, cherry tomatoes, basil, Pomodoro sauce",
+                            available: true
+                        },
+                        {
+                            name: "Spinach & Cheese Ravioli",
+                            price: 259,
+                            section: "Ravioli Pasta",
+                            portion: "250g [10P] | ₹259",
+                            badge: "",
+                            description: "White sauce, garlic sauce",
+                            available: true
+                        },
+                        {
+                            name: "Pesto Paneer",
+                            price: 259,
+                            description: "Pink sauce, garlic sauce",
+                            available: true
+                        },
+                        {
+                            name: "Cheese Corn Jalapeños",
+                            price: 259,
+                            description: "Pink sauce, garlic sauce",
+                            available: true
+                        },
+                        {
+                            name: "Roasted Garlic Parmesan",
+                            price: 259,
+                            badge: "⭐",
+                            description: "White sauce",
+                            available: true
+                        },
+                        {
+                            name: "Forest Mushroom",
+                            price: 259,
+                            description: "Pesto sauce",
+                            available: true
+                        },
+                        {
+                            name: "Pesto Gnocchi",
+                            price: 259,
+                            section: "Gnocchi Pasta",
+                            portion: "250g | ₹259",
+                            description: "Cherry tomatoes, zucchini, Parmesan cheese, pesto sauce",
+                            available: true
+                        },
+                        {
+                            name: "Pomodoro Gnocchi",
+                            price: 259,
+                            description: "Spaghetti pasta, cherry tomatoes, basil, Pomodoro sauce",
+                            available: true
+                        }
+                    ]
+                },
+                {
+                    category: "PIZZA",
+                    subtitle: "Make Your Own",
+                    portion: "Size : 10\" | ₹369",
+                    items: [
+                       
+                        {
+                            name: "Margherita Pizza",
+                            price: 399,
+                            section: "Classic Italian",
+                            portion: "Size : 10\" | ₹399",
+                            description: "Pizza sauce, fresh mozzarella, fresh basil leaves, olive oil",
+                            available: true
+                        },
+                        {
+                            name: "Pesto Pizza",
+                            price: 419,
+                            badge: "⭐",
+                            description: "Pesto sauce, fresh mozzarella, cherry tomatoes, bell pepper, pesto drizzle, olive oil",
+                            available: true
+                        },
+                        {
+                            name: "Garden Harvest Pizza",
+                            price: 419,
+                            description: "Pizza sauce, fresh mozzarella, onions, bell pepper, olives, tomatoes, olive oil",
+                            available: true
+                        },
+                        {
+                            name: "Truffle Wild Mushroom",
+                            price: 449,
+                            description: "Garlic sauce, button mushroom, caramelized onion, fresh mozzarella, Parmesan cheese",
+                            available: true
+                        },
+                        {
+                            name: "Roasted Veggies Pesto Pizza",
+                            price: 439,
+                            description: "Pesto sauce, zucchini, bell peppers, roasted corn, olive, fresh mozzarella",
+                            available: true
+                        },
+                        {
+                            name: "Spicy Paneer Arrabbiata",
+                            price: 449,
+                            section: "Indo Fusion Pizza",
+                            portion: "Size : 10\" | ₹449",
+                            description: "Angry sauce, peri peri paneer, onion, jalapeños, bell pepper, fresh mozzarella, chilli oil drizzle",
+                            available: true
+                        },
+                        {
+                            name: "The Tikka Affair",
+                            price: 449,
+                            badge: "⭐",
+                            description: "Angry sauce, tandoori paneer, onion, olives, bell pepper, fresh mozzarella, pesto drizzle",
+                            available: true
+                        },
+                        {
+                            name: "Chilli Bazar",
+                            price: 449,
+                            badge: "🌶️",
+                            description: "Angry sauce, roasted corn, jalapeños, bell peppers, red paprika, fresh mozzarella, chipotle mayo drizzle",
+                            available: true
+                        }
+                    ]
+                },
+                {
+                    category: "BREADS",
+                    subtitle: "Garlic Bread",
+                    portion: "",
+                    items: [
+                        {
+                            name: "Classic Garlic Bread",
+                            price: 189,
+                            badge: "Four Pieces",
+                            description: "Slow roasted garlic paste, fresh mozzarella, oregano, Parmesan",
+                            available: true
+                        },
+                        {
+                            name: "Tandoori Paneer",
+                            price: 189,
+                            description: "Garlic butter, tandoori paneer, fresh mozzarella",
+                            available: true
+                        },
+                        {
+                            name: "Pesto Bruschetta",
+                            price: 229,
+                            description: "Tomatoes, fresh sliced mozzarella, pesto paste, olive oil",
+                            available: true
+                        },
+                        {
+                            name: "Golden Garlic Knots",
+                            price: 199,
+                            badge: "⭐",
+                            description: "Golden baked garlic knots",
+                            available: true
+                        },
+                        {
+                            name: "Desi Tandoori Knots",
+                            price: 209,
+                            description: "Tandoori-style garlic knots",
+                            available: true
+                        },
+                        {
+                            name: "Firecracker Peri Peri Knots",
+                            price: 209,
+                            description: "Spicy peri peri garlic knots",
+                            available: true
+                        },
+                        {
+                            name: "Tandoori Panner",
+                            price: 209,
+                            description: "Garlic butter, tandoori panner, fresh mozzarella",
+                            available: true
+                        }
+                    ]
+                },
+                {
+                    category: "DESSERT",
+                    subtitle: "Cheesecake",
+                    portion: "180/500g | ₹189/699",
+                    items: [
+                        {
+                            name: "New York Style",
+                            price: 189,
+                            description: "Topped with caramel / chocolate",
+                            available: true
+                        },
+                        {
+                            name: "Biscoff",
+                            price: 189,
+                            description: "Topped with melted Biscoff spread",
+                            available: true
+                        },
+                        {
+                            name: "Blueberry",
+                            price: 189,
+                            badge: "⭐",
+                            description: "Topped with blueberry sauce",
+                            available: true
+                        },
+                        {
+                            name: "Belgian Chocolate",
+                            price: 189,
+                            description: "Topped with chocolate shards",
+                            available: true
+                        },
+                        {
+                            name: "Key Lime",
+                            price: 189,
+                            description: "Topped with whipped cream & lime zest",
+                            available: true
+                        },
+                        {
+                            name: "Classic Tiramisu",
+                            price: 249,
+                            section: "Tiramisu",
+                            portion: "250g | ₹249",
+                            badge: "",
+                            description: "Layers of espresso soaked biscuits, creamy mascarpone, and cocoa dusted to perfection",
+                            available: true
+                        },
+                        {
+                            name: "Biscoff Tiramisu",
+                            price: 269,
+                            description: "Creamy tiramisu layered with lotus biscoff spread and biscuit crumble for a rich caramelized finish",
+                            available: true
+                        },
+                        {
+                            name: "Strawberry Tiramisu",
+                            price: 259,
+                            description: "A refreshing twist on the Italian classic with fresh strawberries, silky macaroons, and delicate berry layers",
+                            available: true
+                        }
+                    ]
+                },
+                {
+                    category: "COOKIE",
+                    subtitle: "",
+                    portion: "",
+                    items: [
+                        {
+                            name: "Chocolate Chips",
+                            price: 79,
+                            badge: "",
+                            description: "Topped and filled with milk chocolate",
+                            available: true
+                        },
+                        {
+                            name: "Red Velvet",
+                            price: 89,
+                            description: "Topped and filled with white chocolate",
+                            available: true
+                        },
+                        {
+                            name: "Double Chocolate",
+                            price: 99,
+                            badge: "⭐",
+                            description: "Topped and filled with dark chocolate",
+                            available: true
+                        },
+                        {
+                            name: "Chocolate Chip Tub",
+                            price: 249,
+                            description: "Chocolate chip cookies tub",
+                            available: true
+                        },
+                        {
+                            name: "Double Chocolate Tub",
+                            price: 279,
+                            description: "Double chocolate cookies tub",
+                            available: true
+                        },
+                        {
+                            name: "Molten Choclate Cookie",
+                            price: 149,
+                            description: "Molten chocolate cookie with a gooey center, served warm with a scoop of vanilla ice cream",
+                            available: true
+                        },
+                         {
+                            name: "Molten Double-Choclate Cookie",
+                            price: 179,
+                            description: "Molten dark-chocolate cookie with a gooey center, served warm with a scoop of vanilla ice cream",
+                            available: true
+                        }
+                    ]
+                },
+                {
+                    category: "DRINKS",
+                    subtitle: "Soft Drinks",
+                    portion: "250ml | ₹20",
+                    items: [
+                        {
+                            name: "Coca-Cola",
+                            price: 20,
+                            available: true
+                        },
+                        {
+                            name: "Diet Coke",
+                            price: 50,
+                            available: true
+                        },
+                        {
+                            name: "Pepsi",
+                            price: 20,
+                            available: true
+                        },
+                        {
+                            name: "Sprite",
+                            price: 20,
+                            available: true
+                        },
+                        {
+                            name: "Thums Up",
+                            price: 20,
+                            available: true
+                        },
+                        {
+                            name: "Heineken 0.0",
+                            price: 150,
+                            section: "Non Alcoholic Beverage",
+                            portion: "330ml | ₹150",
+                            available: true
+                        },
+                        {
+                            name: "Budweiser 0.0",
+                            price: 150,
+                            available: true
+                        },
+                        {
+                            name: "Corona Cero 0.0",
+                            price: 150,
+                            available: true
+                        }
+                    ]
+                }
             ];
 
             const SAMPLE_CALLS = [
@@ -1189,6 +1195,7 @@
                 { id: "CALL-238073", table: "1", reason: "General Assistance", timestamp: "05:27 pm" }
             ];
 
+            // Expose menuData globally for external compatibility
             window.menuData = INITIAL_MENU_DATA;
 
             /* ------------------------------------------------------------------
@@ -1211,8 +1218,8 @@
                 const txt = document.getElementById('royal-toast-text');
                 txt.textContent = msg;
                 icon.className = type === 'error'
-                    ? 'fa-solid fa-circle-exclamation text-[#f4d59e] shrink-0'
-                    : 'fa-solid fa-circle-check text-[#8ab85c] shrink-0';
+                    ? 'fa-solid fa-circle-exclamation text-red-400 shrink-0'
+                    : 'fa-solid fa-circle-check text-amber-400 shrink-0';
                 el.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-10px]');
                 el.classList.add('opacity-100', 'translate-y-0');
                 clearTimeout(toastTimer);
@@ -1254,12 +1261,12 @@
                 for (let i = 1; i <= 6; i++) {
                     const active = String(t) === String(i);
                     h += `<button type="button" onclick="window.setTbl(${i})" class="py-3 rounded-xl border font-bold text-sm transition cursor-pointer ${
-                        active ? 'bg-[#344b23] text-[#fdf6eb] border-[#c98a36] shadow-md' : 'bg-[#fffdf9] text-[#2a1e16] border-[#e2d1b5] hover:border-[#4c6b34]'
+                        active ? 'bg-[#5e1720] text-amber-200 border-amber-400 shadow-md' : 'bg-white text-stone-800 border-stone-200 hover:border-amber-400'
                     }">Table ${i}</button>`;
                 }
                 const isPickup = t === 'Pickup / Self-Service' || t === 'Pickup';
                 h += `<button type="button" onclick="window.setTbl('Pickup / Self-Service')" class="col-span-3 py-3 rounded-xl border font-bold text-xs sm:text-sm transition cursor-pointer ${
-                    isPickup ? 'bg-[#344b23] text-[#fdf6eb] border-[#c98a36] shadow-md' : 'bg-[#f2f7ed] text-[#344b23] border-[#4c6b34]/35 hover:bg-[#e5efd9]'
+                    isPickup ? 'bg-[#5e1720] text-amber-200 border-amber-400 shadow-md' : 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100/70'
                 }">🛍️ Pickup / Self-Service</button>`;
                 cont.innerHTML = h;
             }
@@ -1410,24 +1417,24 @@
                 if (!cont) return;
 
                 if (c.length === 0) {
-                    cont.innerHTML = `<div class="text-center py-12 space-y-2"><i class="fa-solid fa-basket-shopping text-3xl text-[#675446]/40"></i><p class="text-sm font-semibold text-[#675446]">Your order cart is empty</p></div>`;
+                    cont.innerHTML = `<div class="text-center py-12 space-y-2"><i class="fa-solid fa-basket-shopping text-3xl text-stone-300"></i><p class="text-sm font-semibold text-stone-500">Your order cart is empty</p></div>`;
                     return;
                 }
 
                 cont.innerHTML = c.map(item => {
                     const safeName = item.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                     return `
-                        <div class="flex justify-between items-center gap-3 bg-[#fdf6eb] p-3 rounded-2xl border border-[#f3e6d0] shadow-sm">
+                        <div class="flex justify-between items-center gap-3 bg-white p-3 rounded-2xl border border-stone-200/80 shadow-sm">
                             <div class="min-w-0">
-                                <p class="font-serif font-bold text-sm text-[#2a1e16] truncate">${esc(item.name)}</p>
-                                <p class="text-xs text-[#675446] tabular-nums">${formatRupee(item.price)} × ${item.qty} = <strong class="text-[#2a1e16]">${formatRupee(item.price * item.qty)}</strong></p>
+                                <p class="font-serif font-bold text-sm text-stone-900 truncate">${esc(item.name)}</p>
+                                <p class="text-xs text-stone-500 tabular-nums">${formatRupee(item.price)} × ${item.qty} = <strong class="text-stone-800">${formatRupee(item.price * item.qty)}</strong></p>
                             </div>
                             <div class="royal-stepper inline-flex items-center shrink-0">
-                                <button type="button" onclick="window.upd('${safeName}',-1)" class="w-8 h-8 flex items-center justify-center hover:bg-white/15 transition cursor-pointer">
+                                <button type="button" onclick="window.upd('${safeName}',-1)" class="w-8 h-8 flex items-center justify-center hover:bg-white/10 transition cursor-pointer">
                                     <i class="fa-solid fa-minus text-[10px]"></i>
                                 </button>
                                 <span class="px-2 text-xs font-extrabold tabular-nums">${item.qty}</span>
-                                <button type="button" onclick="window.upd('${safeName}',1)" class="w-8 h-8 flex items-center justify-center hover:bg-white/15 transition cursor-pointer">
+                                <button type="button" onclick="window.upd('${safeName}',1)" class="w-8 h-8 flex items-center justify-center hover:bg-white/10 transition cursor-pointer">
                                     <i class="fa-solid fa-plus text-[10px]"></i>
                                 </button>
                             </div>
@@ -1475,14 +1482,14 @@
                                 ? `<span class="royal-badge">${esc(item.badge)}</span>`
                                 : '';
                             const sectionMeta = (item.section || item.portion)
-                                ? `<div class="text-[11px] font-bold uppercase tracking-wider text-[#c98a36] mb-1 flex flex-wrap items-center gap-2">
+                                ? `<div class="text-[11px] font-bold uppercase tracking-wider text-amber-800/80 mb-1 flex flex-wrap items-center gap-2">
                                      ${item.section ? `<span>${esc(item.section)}</span>` : ''}
                                      ${item.section && item.portion ? `<span>•</span>` : ''}
                                      ${item.portion ? `<span>${esc(item.portion)}</span>` : ''}
                                    </div>`
                                 : '';
                             const imgHtml = item.image
-                                ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" onerror="this.style.display='none'" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-[#4c6b34]/20 shrink-0">`
+                                ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" onerror="this.style.display='none'" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-amber-900/15 shrink-0">`
                                 : '';
 
                             return `
@@ -1492,20 +1499,20 @@
                                             <div class="flex items-center gap-1.5 flex-wrap">
                                                 <span class="veg-mark" title="Vegetarian"><span></span></span>
                                                 ${badgeHtml}
-                                                ${!isAvail ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#f3e6d0] text-[#3c271b]">Sold Out</span>` : ''}
+                                                ${!isAvail ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-red-100 text-red-700">Sold Out</span>` : ''}
                                             </div>
                                             ${sectionMeta}
-                                            <h4 class="font-serif font-bold text-base sm:text-lg text-[#2a1e16] leading-snug">${esc(item.name)}</h4>
-                                            ${item.description ? `<p class="text-xs text-[#675446] leading-relaxed">${esc(item.description)}</p>` : ''}
+                                            <h4 class="font-serif font-bold text-base sm:text-lg text-stone-900 leading-snug">${esc(item.name)}</h4>
+                                            ${item.description ? `<p class="text-xs text-stone-600 leading-relaxed">${esc(item.description)}</p>` : ''}
                                         </div>
                                         ${imgHtml}
                                     </div>
 
-                                    <div class="pt-2.5 border-t border-[#f3e6d0] flex items-center justify-between gap-2">
-                                        <span class="font-extrabold text-base sm:text-lg text-[#344b23] tabular-nums">${formatRupee(item.price)}</span>
+                                    <div class="pt-2.5 border-t border-stone-200/70 flex items-center justify-between gap-2">
+                                        <span class="font-extrabold text-base sm:text-lg text-[#9e2228] tabular-nums">${formatRupee(item.price)}</span>
 
                                         ${!isAvail ? `
-                                            <span class="text-xs font-bold text-[#675446] uppercase tracking-wider">Unavailable</span>
+                                            <span class="text-xs font-bold text-stone-400 uppercase tracking-wider">Unavailable</span>
                                         ` : qty === 0 ? `
                                             <button type="button" onclick="window.addDishToCart('${safeName}', ${Number(item.price)})" class="btn-royal-add px-4 py-2 text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer">
                                                 <span>Add</span>
@@ -1513,11 +1520,11 @@
                                             </button>
                                         ` : `
                                             <div class="royal-stepper inline-flex items-center">
-                                                <button type="button" onclick="window.upd('${safeName}',-1)" class="w-8 h-8 flex items-center justify-center hover:bg-white/15 transition cursor-pointer">
+                                                <button type="button" onclick="window.upd('${safeName}',-1)" class="w-8 h-8 flex items-center justify-center hover:bg-white/10 transition cursor-pointer">
                                                     <i class="fa-solid fa-minus text-[10px]"></i>
                                                 </button>
                                                 <span class="px-2.5 text-xs font-extrabold tabular-nums">${qty}</span>
-                                                <button type="button" onclick="window.upd('${safeName}',1)" class="w-8 h-8 flex items-center justify-center hover:bg-white/15 transition cursor-pointer">
+                                                <button type="button" onclick="window.upd('${safeName}',1)" class="w-8 h-8 flex items-center justify-center hover:bg-white/10 transition cursor-pointer">
                                                     <i class="fa-solid fa-plus text-[10px]"></i>
                                                 </button>
                                             </div>
@@ -1529,12 +1536,12 @@
 
                         return `
                             <section class="royal-paper-card p-4 sm:p-6 md:p-7">
-                                <div class="mb-4 pb-2 border-b border-[#f3e6d0] flex flex-wrap items-baseline justify-between gap-2">
+                                <div class="mb-4 pb-2 border-b border-amber-900/10 flex flex-wrap items-baseline justify-between gap-2">
                                     <div>
                                         <h3 class="royal-section-title font-serif font-bold text-lg sm:text-2xl">${esc(catObj.category)}</h3>
-                                        ${catObj.subtitle ? `<p class="text-xs sm:text-sm font-semibold text-[#675446] mt-1">${esc(catObj.subtitle)}</p>` : ''}
+                                        ${catObj.subtitle ? `<p class="text-xs sm:text-sm font-semibold text-stone-600 mt-1">${esc(catObj.subtitle)}</p>` : ''}
                                     </div>
-                                    ${catObj.portion ? `<span class="text-xs font-bold text-[#344b23] bg-[#f3e6d0] px-3 py-1 rounded-full border border-[#c98a36]/40">${esc(catObj.portion)}</span>` : ''}
+                                    ${catObj.portion ? `<span class="text-xs font-bold text-[#5e1720] bg-amber-100/80 px-3 py-1 rounded-full border border-amber-300/60">${esc(catObj.portion)}</span>` : ''}
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
                                     ${itemsHtml}
@@ -1643,7 +1650,7 @@
 
                 if (type === 'whatsapp') {
                     const isPickup = String(t).toLowerCase().includes('pickup') || String(t).toLowerCase().includes('self');
-                    let msg = `*🍵 New Order - brew 11:11 Artisan Kitchen*%0A`;
+                    let msg = `*🍕 New Order - Mama Mia Artisan Kitchen*%0A`;
                     msg += isPickup ? `🛍️ *Order Type:* Pickup / Self-Service%0A` : `📍 *Table:* #${t}%0A`;
                     msg += `👤 *Customer:* ${encodeURIComponent(name)} (${encodeURIComponent(phone)})%0A`;
                     if (notes) msg += `📝 *Notes:* ${encodeURIComponent(notes)}%0A`;
